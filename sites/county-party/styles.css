@@ -521,3 +521,4 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .hero-donate{display:none}
 @media (max-width:520px){.hero-donate{display:flex;width:max-content;margin-top:10px}}
 .field .sms-consent{margin:0;max-width:none}
+:has(> .field > .sms-consent) > .field{align-content:start}

@@ -806,3 +806,4 @@ html.notice-off .notice{display:none}
 @media (max-width:900px){.qj-in{grid-template-columns:1fr}}
 @media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
 .field .sms-consent{margin:0}
+:has(> .field > .sms-consent) > .field{align-content:start}

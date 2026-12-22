@@ -819,3 +819,4 @@ html:not(.nbar-off){--bar-h:44px}
 /* phones: the card art takes the free space instead of a sliver */
 @media(max-width:860px){.sc-1 .sc-in{grid-template-rows:auto minmax(0,1fr)}.sc-2 .sc-in{grid-template-rows:minmax(0,1fr) auto}.sc-art{min-height:240px}.sc-1 .sc-art img{object-position:14% 45%}}
 .field .sms-consent{margin:6px 0 0}
+:has(> .field > .sms-consent) > .field{align-content:start}
