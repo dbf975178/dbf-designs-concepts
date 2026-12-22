@@ -167,7 +167,7 @@ A(f'''<section class="s light" style="gap:26px;padding-bottom:100px">
   {cc('a','coral','Fully custom, never a template','Layout, features, color and code are built around your message. A ward map, a yard sign maker or a pledge counter, whatever your race needs.')}
   {cc('b','butter','Your brand','A logo system and press kit for every site.')}
   {cc('c','mint','Your tools','Any platform on the previous slide, plus others on request.')}
-  {cc('d','ink','Help when you need it','Edits, new pages and event updates at $75 an hour.')}
+  {cc('d','ink','Help when you need it','Hosting, monitoring and edits on a monthly care plan, or $75 an hour.')}
   {cc('e','sky','Easy for your team','Update events, news and pages yourself. Add languages and sections as the race grows.')}
  </div>
  <p class="pg"></p>
@@ -254,13 +254,13 @@ def thead(lab,price,cls):
 def addon(t,p,d):
     return f'<div style="flex:1;padding:12px 20px;border-radius:20px;background:#FAFAFB;box-shadow:inset 0 0 0 2px rgba(12,13,16,.1)"><p style="font-size:24px;font-weight:600;letter-spacing:-.5px">{t}</p><p style="font-size:30px;font-weight:600;letter-spacing:-1px;margin-top:2px">{p}</p><p style="font-size:19px;color:var(--mute);margin-top:2px">{d}</p></div>'
 A(f'''<section class="s light" style="gap:14px;padding-top:50px;padding-bottom:66px">
- <div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="eb bu" style="margin-bottom:16px">Pricing</p><h2 style="font-size:72px">Flat fees. Never more than $3,000.</h2></div><p class="lead" style="font-size:24px;max-width:520px">Hosting and domain are paid by the campaign. Parties and orgs: ask for a quote.</p></div>
+ <div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="eb bu" style="margin-bottom:16px">Pricing</p><h2 style="font-size:72px">Flat fees. Same for everyone.</h2></div><p class="lead" style="font-size:24px;max-width:520px">A one-page site is $750. Parties and ballot measures are quoted from $2,400.</p></div>
  <div>
   <div style="display:flex"><div style="width:470px"></div>{thead('LAUNCH','$1,200','background:#E4E6EA')}{thead('CAMPAIGN','$1,950','background:var(--co);color:#fff')}{thead('FLAGSHIP','to $3,000','background:var(--butter)')}</div>
   {"".join(rrow(r) for r in ROWS)}
  </div>
  <div class="row" style="gap:14px;margin-top:6px">
-  {addon('Brand','$500 or $1,000','With a logo, or with neither')}{addon('CMS setup','$250','Back end set up for your team')}{addon('Analytics setup','$100','One time')}{addon('ActBlue branding','$150','Your ActBlue page styled to match')}{addon('Ongoing care','$75 / hour','One-hour minimum')}
+  {addon('Brand','$500 or $1,000','With a logo, or with neither')}{addon('Self-edit setup','$250','A simple login for your team')}{addon('Analytics setup','$100','One time')}{addon('ActBlue branding','$150','Your ActBlue page styled to match')}{addon('Hosting and care','$49 / month','$149 with edits included')}
  </div>
  <p class="pg"></p>
 </section>''')
