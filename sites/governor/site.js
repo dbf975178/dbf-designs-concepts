@@ -1,6 +1,7 @@
 /* Ashcombe for Governor (concept). Defines window.I18N, then site behavior. Loads before assets/shared.js. */
 window.I18N={
 "en": {
+"sms.consent": "By giving your mobile number you agree to get texts from Ashcombe for Governor. Message and data rates may apply. Reply STOP to opt out.", "qj.line": "Costs down starts with you. Get events and shifts near home.", "qj.btn": "Count me in", "qj.ok": "You are on the list. This is a demo, so nothing was sent.", 
 "e_req": "This field is required.",
 "e_email": "Enter a valid email address.",
 "e_zip": "Enter a 5-digit ZIP code.",
@@ -324,6 +325,7 @@ window.I18N={
 "t320": "This is a fictional concept. A live campaign would publish an accessibility contact here and answer within two business days."
 },
 "es": {
+"sms.consent": "Al dar tu número de celular aceptas recibir mensajes de texto de Ashcombe for Governor. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar.", "qj.line": "Bajar costos empieza contigo. Recibe eventos y turnos cerca de ti.", "qj.btn": "Cuenten conmigo", "qj.ok": "Ya estás en la lista. Es una demostración: no se envió nada.", 
 "e_req": "Este campo es obligatorio.",
 "e_email": "Escribe un correo electrónico válido.",
 "e_zip": "Escribe un código postal de 5 dígitos.",

@@ -498,3 +498,26 @@ dialog[open]{animation:dlg .5s var(--ease)}
 
 /* mid-width desktops: keep the full nav and Donate inside the page */
 @media (min-width:1101px) and (max-width:1360px){.nav{gap:0}.nav a.nl{padding:0 8px;font-size:.9rem}.nav a.nl::after{left:8px;right:8px}}
+
+/* Quick signup band under the hero */
+.qj{padding-block:24px}
+.qj-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px clamp(24px,4vw,56px);align-items:center}
+.qj-line{font-weight:800;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.3;color:var(--band-ink)}
+.qj-box{min-width:0}
+.qj-form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:start;margin:0}
+.qj .field{margin:0;min-width:0}
+.qj-form .btn{margin-top:27px}
+.qj-ok{display:flex;gap:12px;align-items:center;font-weight:700}
+.qj-ok[hidden]{display:none}
+.qj-ok .ph{font-size:2rem;flex:none}
+@media (max-width:900px){.qj-in{grid-template-columns:1fr}}
+@media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
+.qj.band .qj-line{color:var(--band-ink)}
+.qj .field label{color:var(--band-ink)}
+.qj .field input{border-color:transparent;background:#F7F9FE;color:#0E1B3A}
+.qj .field-error{color:#FFC2BD}
+.qj-ok .ph{color:var(--gold)}
+.qj-ok p{color:var(--band-ink)}
+.hero-donate{display:none}
+@media (max-width:520px){.hero-donate{display:flex;width:max-content;margin-top:10px}}
+.field .sms-consent{margin:0;max-width:none}

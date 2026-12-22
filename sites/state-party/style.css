@@ -791,3 +791,18 @@ html.notice-off .notice{display:none}
 .gal-i img[src$="capitol.svg"]{object-position:50% 12%}
 /* phones: hero text sits over the sun, so keep it faint enough to read */
 @media (max-width:900px){.hero .land-sun{opacity:.14}.hero .land-ring{opacity:.12}.hero .land-road{opacity:.14}}
+
+/* Quick signup band under the hero */
+.qj{padding-block:26px}
+.qj-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px clamp(24px,4vw,56px);align-items:center}
+.qj-line{font-weight:700;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.3}
+.qj-box{min-width:0}
+.qj-form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:start;margin:0}
+.qj .field{margin:0;min-width:0}
+.qj-form .btn{margin-top:30px}
+.qj-ok{display:flex;gap:12px;align-items:center;font-weight:700}
+.qj-ok[hidden]{display:none}
+.qj-ok .ph{font-size:2rem;flex:none}
+@media (max-width:900px){.qj-in{grid-template-columns:1fr}}
+@media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
+.field .sms-consent{margin:0}

@@ -5,6 +5,7 @@ try{var loc=location.pathname.split('/').filter(Boolean).slice(-2,-1).join('');v
 var t=localStorage.getItem(ck+':theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
 window.I18N={
 "en": {
+"sms.consent": "By giving your mobile number you agree to get texts from the Cedar County Democrats. Message and data rates may apply. Reply STOP to opt out.", "qj.line": "Meetings, deadlines and where to help, in one short email a week.", "qj.btn": "Sign up", "qj.ok": "You are on the list. This is a demo, so nothing was sent.", "qj.donate": "Donate and join", 
 "q.find": "Find your precinct",
 "q.findd": "Polling place, hours, and captain.",
 "q.check": "Check your registration",
@@ -316,6 +317,7 @@ window.I18N={
 "js.dlgloc": "Where"
 },
 "es": {
+"sms.consent": "Al dar tu número de celular aceptas recibir mensajes de texto de los Demócratas del Condado de Cedar. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar.", "qj.line": "Reuniones, fechas límite y dónde ayudar, en un correo breve por semana.", "qj.btn": "Suscribirme", "qj.ok": "Ya estás en la lista. Es una demostración: no se envió nada.", "qj.donate": "Donar y unirse", 
 "q.find": "Encuentra tu recinto",
 "q.findd": "Lugar de votación, horario y capitán.",
 "q.check": "Revisa tu registro",

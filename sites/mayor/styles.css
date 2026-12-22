@@ -767,3 +767,20 @@ button.vposter:active{transform:scale(.98)}
 }
 @media (max-width:1259px){.nav a{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.vposter,.g__btn,.wall__logo,.meter span,.flogo__mark{transition:none!important}}
+
+/* Quick signup band under the hero */
+.qj{padding-block:26px}
+.qj-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px clamp(24px,4vw,56px);align-items:center}
+.qj-line{font-weight:800;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.25;color:var(--cream)}
+.qj-box{min-width:0}
+.qj-form{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:12px;align-items:start;margin:0}
+.qj .field{margin:0;min-width:0}
+.qj-form .btn{margin-top:31px}
+.qj-ok{display:flex;gap:12px;align-items:center;font-weight:700}
+.qj-ok[hidden]{display:none}
+.qj-ok .ph{font-size:2rem;flex:none}
+@media (max-width:900px){.qj-in{grid-template-columns:1fr}}
+@media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
+.qj .qj-line{color:var(--cream)}
+.qj .field label{color:var(--cream)}
+.field .sms-consent{margin:6px 0 0}

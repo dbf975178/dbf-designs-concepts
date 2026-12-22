@@ -790,3 +790,18 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 .foot-int p{max-width:none}
 @media (max-width:560px){.sw:last-child{grid-column:1/-1;min-height:200px}}
 .g5 .g-item img{object-position:12% 50%}
+
+/* Quick signup band under the hero */
+.qj{padding-block:26px}
+.qj-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px clamp(24px,4vw,56px);align-items:center}
+.qj-line{font-weight:800;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.25}
+.qj-box{min-width:0}
+.qj-form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:start;margin:0}
+.qj .field{margin:0;min-width:0}
+.qj-form .btn{margin-top:29px}
+.qj-ok{display:flex;gap:12px;align-items:center;font-weight:700}
+.qj-ok[hidden]{display:none}
+.qj-ok .ph{font-size:2rem;flex:none}
+@media (max-width:900px){.qj-in{grid-template-columns:1fr}}
+@media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
+.field .sms-consent{margin-top:6px}
