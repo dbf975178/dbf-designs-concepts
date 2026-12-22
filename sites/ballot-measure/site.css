@@ -486,22 +486,19 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .prose ul{list-style:disc;padding-left:1.3em}
 .prose a{text-underline-offset:4px;font-weight:700}
 
-/* Photography */
-.ph-fig{margin:0;overflow:hidden;border-radius:var(--r);border:3px solid var(--rule);background:var(--soft)}
-.ph-fig img{width:100%;height:100%;object-fit:cover}
+/* Pictures: road-sign pictograms in the sign palette */
+.art-fig{margin:0;overflow:hidden;border-radius:var(--r);border:3px solid var(--rule);background:var(--soft)}
+.art-fig img{width:100%;height:100%;object-fit:cover}
 .rows-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:start}
-.rows-split .ph-fig{position:sticky;top:calc(var(--hdr) + 24px);aspect-ratio:4/5}
-.rows-split .ph-fig img{object-position:56% 50%}
-@media (max-width:860px){.rows-split{grid-template-columns:1fr}.rows-split .ph-fig{position:static;aspect-ratio:3/2;order:-1}}
+.rows-split .art-fig{position:sticky;top:calc(var(--hdr) + 24px);aspect-ratio:4/5}
+.rows-split .art-fig img{object-position:51% 50%}
+@media (max-width:860px){.rows-split{grid-template-columns:1fr}.rows-split .art-fig{position:static;aspect-ratio:3/2;order:-1}}
 .has-bg{position:relative;overflow:hidden;isolation:isolate}
 .has-bg>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2}
-.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,20,22,.8)}
-.duo{position:relative;isolation:isolate}
-.duo img{filter:grayscale(1) contrast(1.1)}
-.duo::after{content:"";position:absolute;inset:0;background:var(--sign);mix-blend-mode:multiply;pointer-events:none}
-.plain .ph-fig{margin-top:28px;aspect-ratio:4/3}
-.plain .ph-fig img{object-position:30% 60%}
-@media (max-width:860px){.plain .ph-fig{max-width:520px}}
+.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,20,22,.84)}
+.plain .art-fig{margin-top:28px;aspect-ratio:4/3}
+.plain .art-fig img{object-position:50% 50%}
+@media (max-width:860px){.plain .art-fig{max-width:520px}}
 
 .yard>*,.pledge-split>*,.split-form>*,.faq-grid>*,.plain>*,.stage-grid>*,.donate-grid>*,.stats>*,.glance>*,.kit>*,.rows-split>*{min-width:0}
 .yard-sign .big{overflow:hidden}
@@ -792,3 +789,4 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 .hs{width:min(100%,360px)}
 .foot-int p{max-width:none}
 @media (max-width:560px){.sw:last-child{grid-column:1/-1;min-height:200px}}
+.g5 .g-item img{object-position:12% 50%}
