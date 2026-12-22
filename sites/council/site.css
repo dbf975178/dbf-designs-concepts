@@ -433,16 +433,15 @@ dialog::backdrop{background:rgba(10,24,18,.6)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important}
 
-/* Photography: warm grade, natural faces */
-.photo{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg-2);margin:0}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.02)}
-.photo::after{content:"";position:absolute;inset:0;background:var(--butter);mix-blend-mode:soft-light;opacity:.22;pointer-events:none}
-@media (max-width:720px){.photo.strip{aspect-ratio:16/7!important}}
-.cell-photo{flex:1;min-height:200px;border-radius:calc(var(--r) - 8px);margin-bottom:6px}
-.cell.c .cell-photo{flex:none;aspect-ratio:16/9!important;min-height:0}
-.cell.a .cell-photo{aspect-ratio:auto!important}
-.phead-split .photo{max-height:420px;width:100%}
-.dive-sticky .photo{margin-top:28px}
+/* Pictures: storybook scenes in the ward map palette */
+.scene{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg-2);margin:0}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px){.scene.strip{aspect-ratio:16/7!important}}
+.cell-scene{flex:1;min-height:200px;border-radius:calc(var(--r) - 8px);margin-bottom:6px}
+.cell.c .cell-scene{flex:none;aspect-ratio:16/9!important;min-height:0}
+.cell.a .cell-scene{aspect-ratio:auto!important}
+.phead-split .scene{max-height:420px;width:100%}
+.dive-sticky .scene{margin-top:28px}
 .dive-sticky .goal{margin-top:24px}
 .lc{text-transform:lowercase}
 @media (max-width:480px){.btn{white-space:normal;text-align:center;line-height:1.2;padding-block:12px}.shift label{grid-template-columns:52px minmax(0,1fr) 28px;gap:10px;padding:12px}}
