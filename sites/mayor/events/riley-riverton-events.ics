@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Riley Carter for Mayor events (concept)
 BEGIN:VEVENT
-UID:event-1@rileyformayor.com
+UID:event-1@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261121T100000
 DTEND:20261121T123000
@@ -14,7 +14,7 @@ LOCATION:Eastgate Library steps\, 410 Alder Street
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-2@rileyformayor.com
+UID:event-2@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261124T180000
 DTEND:20261124T200000
@@ -23,7 +23,7 @@ LOCATION:Campaign office\, 88 Mill Street
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-3@rileyformayor.com
+UID:event-3@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261205T140000
 DTEND:20261205T160000
@@ -32,7 +32,7 @@ LOCATION:Cedar Hollow Community Center
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-4@rileyformayor.com
+UID:event-4@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261206T110000
 DTEND:20261206T130000
@@ -41,7 +41,7 @@ LOCATION:Harbor Row Tenants Hall
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-5@rileyformayor.com
+UID:event-5@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261209T183000
 DTEND:20261209T200000
@@ -50,7 +50,7 @@ LOCATION:Old Foundry Station mezzanine
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-6@rileyformayor.com
+UID:event-6@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261212T170000
 DTEND:20261212T193000
@@ -59,7 +59,7 @@ LOCATION:Millbrook Fieldhouse
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-7@rileyformayor.com
+UID:event-7@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20261217T180000
 DTEND:20261217T200000
@@ -68,7 +68,7 @@ LOCATION:Campaign office\, 88 Mill Street
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-8@rileyformayor.com
+UID:event-8@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20270109T100000
 DTEND:20270109T120000
@@ -77,7 +77,7 @@ LOCATION:Larkspur Heights Branch Library
 DESCRIPTION:Concept event for illustration.
 END:VEVENT
 BEGIN:VEVENT
-UID:event-9@rileyformayor.com
+UID:event-9@rileyformayor.example
 DTSTAMP:20261116T120000Z
 DTSTART:20270117T150000
 DTEND:20270117T170000

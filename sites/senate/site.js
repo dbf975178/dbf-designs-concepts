@@ -287,7 +287,7 @@ window.I18N={"en": {"sms.consent": "By giving your mobile number you agree to ge
       var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Designs//Ellery for Senate concept//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Ellery for Senate events"];
       $$("template[data-ev]").forEach(function (t) {
         var title = t.getAttribute("data-title");
-        lines.push("BEGIN:VEVENT", "UID:" + t.getAttribute("data-start") + "-" + title.replace(/\W+/g, "").toLowerCase() + "@jonahellery.com", "DTSTAMP:" + stamp,
+        lines.push("BEGIN:VEVENT", "UID:" + t.getAttribute("data-start") + "-" + title.replace(/\W+/g, "").toLowerCase() + "@jonahellery.example", "DTSTAMP:" + stamp,
           "DTSTART:" + t.getAttribute("data-start"), "DTEND:" + t.getAttribute("data-end"), "SUMMARY:" + esc(title), "LOCATION:" + esc(t.getAttribute("data-loc")),
           "DESCRIPTION:" + esc("Example event from a fictional campaign concept. Not a real event."), "END:VEVENT");
       });
