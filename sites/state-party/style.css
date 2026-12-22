@@ -789,3 +789,5 @@ html.notice-off .notice{display:none}
 .contact>*{min-width:0}.contact dd{overflow-wrap:anywhere}
 
 .gal-i img[src$="capitol.svg"]{object-position:50% 12%}
+/* phones: hero text sits over the sun, so keep it faint enough to read */
+@media (max-width:900px){.hero .land-sun{opacity:.14}.hero .land-ring{opacity:.12}.hero .land-road{opacity:.14}}
