@@ -179,7 +179,7 @@ def tile(s, t, k):
 A(f'''<section class="s dark" style="padding:76px 96px 70px;gap:30px">
  <div style="display:flex;flex-direction:column;gap:20px"><p class="eb">The work</p><h2 style="font-size:88px">Seven sample feels.</h2><p class="lead" style="font-size:28px;max-width:1200px">Samples of what we can build. The names and races are fictional; the point is the feel. Each one opens a working sample site.</p></div>
  <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:34px 28px;flex:1;min-height:0">
-  {tile('council','Warm and neighborly','City council')}{tile('ballot-measure','Loud and simple','Ballot measure')}{tile('mayor','Playful and bold','Mayoral')}{tile('senate','Photo-led and serious','Statewide')}
+  {tile('council','Warm and neighborly','City council')}{tile('ballot-measure','Loud and simple','Ballot measure')}{tile('mayor','Playful and bold','Mayoral')}{tile('senate','Illustrated and serious','Statewide')}
   {tile('county-party','Welcoming and useful','County party')}{tile('state-party','Voter tools first','State party')}{tile('governor','Grassroots print energy','Governor')}
   <a href="{BASE}" style="display:flex;border-radius:18px;background:var(--co);color:#fff;padding:34px;flex-direction:column;justify-content:center;gap:10px"><p style="font-size:44px;font-weight:600;letter-spacing:-1.5px;line-height:1.05">Browse the full gallery</p><p style="font-size:24px;color:#E6EAFF">Open the gallery &#8599;</p></a>
  </div>
@@ -191,7 +191,7 @@ sites = [
  ("council","Warm and neighborly","Sample: city council","A friendly, neighbor-first feel for one ward.",[("Interactive ward map","Hover a block to see its priority and next porch chat"),("Porch chat RSVPs","Calendar downloads and yard sign requests"),("Light and dark","Spanish, too")],"#1E4D3A","#F6EFE0","#FFD84D","#0C0D10",False,"#FFD84D","#0C0D10","dark"),
  ("ballot-measure","Loud and simple","Sample: ballot measure","A bold, simple feel for a local measure.",[("Live pledge counter","Every pledge rolls the numbers"),("Street explainer","Toggle crosswalks, signals and curb extensions"),("Share kit","Copy-ready texts and posts, plus yard signs")],"#FFD21F","#0C0D10","#0C0D10","#FFD21F",True,"#0C0D10","#FFD21F","light"),
  ("mayor","Playful and bold","Sample: mayoral","A bold, multilingual feel built for small donors.",[("Tilting card stack","Responds to your pointer"),("Neighborhood picker","Local priorities, nearby event, a captain to text"),("Policy cards","Stack as you scroll")],"#1B3BFF","#FFFFFF","#FFD23F","#0C0D10",False,"#FFD23F","#0C0D10","dark"),
- ("senate","Photo-led and serious","Sample: statewide","A photo-led feel that is clear about who it is for.",[("Sticky issue stack","Three full-screen stories that pin and layer"),("Scroll-driven timeline","A career drawn as you read"),("Statewide tour map","Filter stops by county")],"#0A2556","#EAF0FF","#9CC2FF","#0A2556",True,"#D7263D","#FFFFFF","dark"),
+ ("senate","Illustrated and serious","Sample: statewide","A poster feel that is clear about who it is for.",[("Sticky issue stack","Three full-screen stories that pin and layer"),("Scroll-driven timeline","A career drawn as you read"),("Statewide tour map","Filter stops by county")],"#0A2556","#EAF0FF","#9CC2FF","#0A2556",True,"#D7263D","#FFFFFF","dark"),
  ("county-party","Welcoming and useful","Sample: county party","A welcoming, practical home for a local committee.",[("Precinct finder","ZIP and street number, with an animated map"),("Month calendar","Event dialogs, RSVPs, calendar downloads"),("Candidate profiles","Filter the slate by office")],"#EEF3FF","#10285C","#F6B51E","#0E1B3A",False,"#2F6BFF","#FFFFFF","light"),
  ("state-party","Voter tools first","Sample: state party","A tools-first feel, with a map that routes people to local teams.",[("24-county tile map","Hover or tab to meet your county chair"),("Voter tools","Register, check status, find your polling place"),("Ticket and press","Candidate profiles and a filterable newsroom")],"#0F1B33","#EEF2FA","#E8B84A","#0F1B33",True,"#E8B84A","#0F1B33","dark"),
  ("governor","Grassroots print energy","Sample: governor","Print-poster energy with a message that fits on a yard sign.",[("Yard sign maker","Type a name, pick a color, download a print-ready PNG"),("Cut-paper transitions","Pages reveal like layered paper"),("Rallies and shifts","Regional filters, RSVPs and live spot counts")],"#F2EFE6","#0C0D10","#D93A24","#FFFFFF",False,"#D93A24","#FFFFFF","light"),
@@ -245,7 +245,7 @@ ROWS=[("Best for","Down-ballot and local","A full candidate site","Statewide and
 ("Social feeds and press kit",N,Y,Y),
 ("Platform connections","1","Up to 3","All"),
 ("Custom interactive feature",N,N,Y),
-("Photo-led design",N,N,Y)]
+("Custom art direction",N,N,Y)]
 def rrow(r):
     cells="".join(f'<div style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:25px;font-weight:560;{"background:rgba(36,71,255,.07);" if k==1 else ""}">{c}</div>' for k,c in enumerate(r[1:]))
     return f'<div style="display:flex;align-items:stretch;min-height:46px;border-top:2px solid rgba(12,13,16,.12)"><div style="width:470px;display:flex;align-items:center;font-size:26px;font-weight:560;letter-spacing:-.5px">{r[0]}</div>{cells}</div>'
