@@ -817,4 +817,4 @@ html:not(.nbar-off){--bar-h:44px}
 @media(max-width:700px){.ty .row{grid-template-columns:1fr;gap:10px}}
 
 /* phones: the card art takes the free space instead of a sliver */
-@media(max-width:860px){.sc-1 .sc-in{grid-template-rows:auto minmax(0,1fr)}.sc-2 .sc-in{grid-template-rows:minmax(0,1fr) auto}.sc-art{min-height:240px}.sc-1 .sc-art img{object-position:50% 45%}}
+@media(max-width:860px){.sc-1 .sc-in{grid-template-rows:auto minmax(0,1fr)}.sc-2 .sc-in{grid-template-rows:minmax(0,1fr) auto}.sc-art{min-height:240px}.sc-1 .sc-art img{object-position:14% 45%}}
