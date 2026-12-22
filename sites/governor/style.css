@@ -46,6 +46,7 @@ h4{font:700 18px/1.25 var(--sans)}
 .link-btn{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:600;cursor:pointer;min-height:44px;padding:0 4px}
 .sec{padding-block:clamp(56px,8vw,112px)}
 .sec-tint{background:var(--panel)}
+.sec-tint .eyebrow{color:color-mix(in srgb,var(--accent) 86%,var(--fg))}
 .sec-h{margin-bottom:22px;max-width:14em}
 .sec p+p{margin-top:12px}
 

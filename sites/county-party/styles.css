@@ -284,7 +284,7 @@ th{text-align:left;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase
 td{padding:6px 16px;border-bottom:1px solid var(--rule);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 td .rowbtn{min-height:44px;background:none;border:0;font-weight:800;color:var(--accent);text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px}
-.open-seat{font-weight:800;color:var(--navy);background:var(--gold);padding:2px 10px;border-radius:var(--r-sm);font-size:.85rem;white-space:nowrap}
+.open-seat{font-weight:800;color:#0E1B3A;background:var(--gold);padding:2px 10px;border-radius:var(--r-sm);font-size:.85rem;white-space:nowrap}
 details.faq{border-top:1px solid var(--rule)}
 details.faq:last-of-type{border-bottom:1px solid var(--rule)}
 details.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;color:var(--navy);font-size:1.1rem}
