@@ -497,3 +497,5 @@
 
   initNotice(); initPopup(); initCountdown(); initPledge(); initLightbox(); initWebcal(); initCopy();
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Prairie State Democratic Party on Facebook", "soc.instagram": "Prairie State Democratic Party on Instagram", "soc.youtube": "Prairie State Democratic Party on YouTube"});Object.assign(d.es,{"soc.facebook": "Partido Demócrata de Prairie State en Facebook", "soc.instagram": "Partido Demócrata de Prairie State en Instagram", "soc.youtube": "Partido Demócrata de Prairie State en YouTube"});})();

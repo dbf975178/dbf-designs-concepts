@@ -871,3 +871,5 @@ fieldset.field{padding:0;border:0}
 .ftr .foot-soc{display:flex;gap:10px;margin-top:20px;padding:0;list-style:none}
 .ftr .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--inv-fg);color:var(--inv-fg);font-size:1.5rem;text-decoration:none}
 .ftr .foot-soc a:hover{background:var(--inv-fg);color:var(--inv-bg)}
+/* keep the unrevealed, slightly rotated CTA block from widening narrow screens */
+.cta-band{overflow-x:clip}

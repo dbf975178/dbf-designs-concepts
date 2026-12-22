@@ -785,3 +785,7 @@ button.vposter:active{transform:scale(.98)}
 .qj .field label{color:var(--cream)}
 .field .sms-consent{margin:6px 0 0}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.foot .foot-soc{display:flex;gap:10px;margin-top:22px;padding:0;list-style:none}
+.foot .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid rgba(255,244,220,.45);border-radius:50%;color:var(--cream);font-size:1.45rem;text-decoration:none}
+.foot .foot-soc a:hover{background:var(--butter);border-color:var(--butter);color:var(--foot-bg)}

@@ -807,3 +807,7 @@ html.notice-off .notice{display:none}
 @media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
 .field .sms-consent{margin:0}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.foot .foot-soc{display:flex;gap:10px;margin:18px 0;padding:0;list-style:none}
+.foot .foot-soc a{display:grid;place-items:center;min-height:46px;width:46px;height:46px;border:1.5px solid var(--line-strong);border-radius:8px;color:var(--ink);font-size:1.45rem;text-decoration:none}
+.foot .foot-soc a:hover{border-color:var(--ink);background:var(--surface2);text-decoration:none}

@@ -335,3 +335,5 @@ window.MAYOR_DATA={"events": [{"id": 1, "cat": "canvass", "date": "20261121", "s
     pf.addEventListener("demo:success", function () { var n = base + 1; setN(n); $("[data-pledge-no]").textContent = fmt2(n); });
   }
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Riley for Mayor on Facebook", "soc.instagram": "Riley for Mayor on Instagram", "soc.bluesky": "Riley for Mayor on Bluesky"});Object.assign(d.es,{"soc.facebook": "Riley for Mayor en Facebook", "soc.instagram": "Riley for Mayor en Instagram", "soc.bluesky": "Riley for Mayor en Bluesky"});})();
