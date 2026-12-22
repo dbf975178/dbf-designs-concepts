@@ -477,14 +477,14 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Photos */
-.photo{width:100%;height:auto;border-radius:var(--r);object-fit:cover;background:var(--tint)}
-.photo.wide{aspect-ratio:21/9;margin-bottom:clamp(32px,5vw,56px)}
+/* Drawings: isometric line art on the precinct grid */
+.drawing{width:100%;height:auto;border-radius:var(--r);object-fit:cover;background:var(--tint)}
+.drawing.wide{aspect-ratio:21/9;margin-bottom:clamp(32px,5vw,56px)}
 .banner{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:center}
 .banner-img{aspect-ratio:16/10}
 .banner-copy p{margin:12px 0 16px;color:var(--mute)}
 @media (max-width:860px){.banner{grid-template-columns:1fr}}
-.split .photo{aspect-ratio:4/3}
+.split .drawing{aspect-ratio:4/3}
 .amt-custom input{margin-top:0}
 .nl-mob{display:none!important}
 @media (max-width:520px){.nl-mob{display:flex!important}}
@@ -494,4 +494,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .btn{max-width:100%}.panel .btn,.finder-form .btn,.ev-acts .btn{white-space:normal;line-height:1.2;padding-block:10px}
 .cal-nav{flex-wrap:wrap}.cal-nav [data-today]{margin-left:0!important}
 @media (max-width:420px){.cal-nav h2{min-width:0}.tablist [role=tab]{padding:0 14px;font-size:.92rem}}
-.photo.wide{aspect-ratio:2/1;object-position:72% 78%!important}
+.drawing.wide{aspect-ratio:3/2;object-position:42% 60%!important}
+
+/* mid-width desktops: keep the full nav and Donate inside the page */
+@media (min-width:1101px) and (max-width:1360px){.nav{gap:0}.nav a.nl{padding:0 8px;font-size:.9rem}.nav a.nl::after{left:8px;right:8px}}
