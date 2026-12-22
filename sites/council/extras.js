@@ -153,3 +153,5 @@
   window.addEventListener("load", rerender);
   setTimeout(rerender, 0);
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Maya Linden on Facebook", "soc.instagram": "Maya Linden on Instagram", "soc.bluesky": "Maya Linden on Bluesky"});Object.assign(d.es,{"soc.facebook": "Maya Linden en Facebook", "soc.instagram": "Maya Linden en Instagram", "soc.bluesky": "Maya Linden en Bluesky"});})();

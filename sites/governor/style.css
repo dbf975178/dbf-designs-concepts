@@ -867,3 +867,7 @@ fieldset.field{padding:0;border:0}
 @media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
 .field .sms-consent{margin:0}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.ftr .foot-soc{display:flex;gap:10px;margin-top:20px;padding:0;list-style:none}
+.ftr .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--inv-fg);color:var(--inv-fg);font-size:1.5rem;text-decoration:none}
+.ftr .foot-soc a:hover{background:var(--inv-fg);color:var(--inv-bg)}

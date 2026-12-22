@@ -314,3 +314,5 @@ window.I18N={"en": {"sms.consent": "By giving your mobile number you agree to ge
     });
   });
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Jonah Ellery on Facebook", "soc.instagram": "Jonah Ellery on Instagram", "soc.youtube": "Jonah Ellery on YouTube"});Object.assign(d.es,{"soc.facebook": "Jonah Ellery en Facebook", "soc.instagram": "Jonah Ellery en Instagram", "soc.youtube": "Jonah Ellery en YouTube"});})();

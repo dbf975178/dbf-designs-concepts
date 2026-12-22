@@ -628,3 +628,5 @@ Object.assign(window.I18N.en,{"sh1": "Share", "sh2": "Copy link", "sh3": "Share 
     }, "image/png");
   });
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Ashcombe for Governor on Facebook", "soc.instagram": "Ashcombe for Governor on Instagram", "soc.bluesky": "Ashcombe for Governor on Bluesky"});Object.assign(d.es,{"soc.facebook": "Ashcombe for Governor en Facebook", "soc.instagram": "Ashcombe for Governor en Instagram", "soc.bluesky": "Ashcombe for Governor en Bluesky"});})();

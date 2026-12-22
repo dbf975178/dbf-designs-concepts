@@ -522,3 +522,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
 @media (max-width:520px){.hero-donate{display:flex;width:max-content;margin-top:10px}}
 .field .sms-consent{margin:0;max-width:none}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.site-footer .foot-soc{display:flex;gap:10px;margin-top:16px;padding:0;list-style:none}
+.site-footer .foot-soc a{justify-content:center;width:46px;height:46px;border:1.5px solid var(--band-mute);border-radius:var(--r-sm);font-size:1.4rem}
+.site-footer .foot-soc a:hover{text-decoration:none;background:var(--band-ink);border-color:var(--band-ink);color:var(--band)}

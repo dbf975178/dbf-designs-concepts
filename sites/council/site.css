@@ -769,3 +769,7 @@ dialog::backdrop{background:rgba(10,24,18,.6)}
 .sms-consent{margin-top:2px}
 .foot .sms-consent{color:var(--on-green-mute)}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.foot ul.foot-soc{display:flex;gap:10px}
+.foot .foot-soc a{justify-content:center;width:46px;height:46px;border:1px solid rgba(248,242,227,.4);border-radius:50%;font-size:1.4rem;text-decoration:none}
+.foot .foot-soc a:hover{background:var(--butter);border-color:var(--butter);color:var(--green)}

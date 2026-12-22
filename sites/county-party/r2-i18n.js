@@ -525,3 +525,5 @@
 "pl.signers": "Firmantes del compromiso"
 }
 };var I=window.I18N=window.I18N||{en:{},es:{}};["en","es"].forEach(function(l){I[l]=I[l]||{};Object.keys(X[l]).forEach(function(k){I[l][k]=X[l][k]})});})();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Cedar County Democrats on Facebook", "soc.instagram": "Cedar County Democrats on Instagram", "soc.youtube": "Cedar County Democrats on YouTube"});Object.assign(d.es,{"soc.facebook": "Demócratas del Condado de Cedar en Facebook", "soc.instagram": "Demócratas del Condado de Cedar en Instagram", "soc.youtube": "Demócratas del Condado de Cedar en YouTube"});})();

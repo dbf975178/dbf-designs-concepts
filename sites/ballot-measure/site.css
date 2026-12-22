@@ -806,3 +806,7 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 @media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
 .field .sms-consent{margin-top:6px}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.site-footer .foot-soc{display:flex;gap:10px;margin-top:18px;padding:0;list-style:none}
+.site-footer .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--chalk);border-radius:var(--r);color:var(--chalk);font-size:1.5rem;text-decoration:none}
+.site-footer .foot-soc a:hover{background:var(--sign);border-color:var(--sign);color:var(--ink)}

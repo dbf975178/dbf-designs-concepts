@@ -820,3 +820,7 @@ html:not(.nbar-off){--bar-h:44px}
 @media(max-width:860px){.sc-1 .sc-in{grid-template-rows:auto minmax(0,1fr)}.sc-2 .sc-in{grid-template-rows:minmax(0,1fr) auto}.sc-art{min-height:240px}.sc-1 .sc-art img{object-position:14% 45%}}
 .field .sms-consent{margin:6px 0 0}
 :has(> .field > .sms-consent) > .field{align-content:start}
+/* footer social links */
+.ftr .foot-soc{display:flex;gap:10px;margin-top:20px;padding:0;list-style:none}
+.ftr .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid rgba(156,194,255,.4);border-radius:var(--r);color:var(--on-navy);font-size:1.4rem;text-decoration:none}
+.ftr .foot-soc a:hover{border-color:var(--sky);color:var(--sky)}

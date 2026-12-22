@@ -139,3 +139,5 @@
 
   ready(function () { initNotice(); initPop(); initCopy(); initCountdown(); initLightbox(); initGoal(); initErrors(); });
 })();
+/* Footer social link labels. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Yes on 12 on Facebook", "soc.instagram": "Yes on 12 on Instagram", "soc.bluesky": "Yes on 12 on Bluesky"});Object.assign(d.es,{"soc.facebook": "Sí a la 12 en Facebook", "soc.instagram": "Sí a la 12 en Instagram", "soc.bluesky": "Sí a la 12 en Bluesky"});})();
