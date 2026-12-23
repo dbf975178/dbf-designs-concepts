@@ -116,7 +116,7 @@ window.I18N={"en": {"sms.consent": "By giving your mobile number you agree to ge
         if (current) fill(current);
       }
       function fill(c) {
-        card.innerHTML = '<p class="tm-reg">' + esc(regName(c)) + '</p><h3>' + esc(c.name) + " " + esc(t("tm.county")) + '</h3><dl>' +
+        card.innerHTML = '<p class="tm-reg">' + esc(regName(c)) + '</p><h2>' + esc(c.name) + " " + esc(t("tm.county")) + '</h2><dl>' +
           "<div><dt>" + esc(t("tm.chair")) + "</dt><dd>" + esc(c.chair) + "</dd></div>" +
           "<div><dt>" + esc(t("tm.meets")) + "</dt><dd>" + esc(meets(c)) + "</dd></div>" +
           "<div><dt>" + esc(t("tm.hq")) + "</dt><dd>" + esc(hq(c)) + "</dd></div></dl>" +
