@@ -682,7 +682,8 @@ button.vposter:active{transform:scale(.98)}
 .facts dd{font-weight:600}
 .pcontact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .pcontact__card{display:grid;gap:8px;justify-items:start;padding:clamp(22px,3vw,36px);border-radius:var(--r);background:var(--butter);color:var(--ink);font-weight:600;font-size:1.15rem;--link:var(--ink);--focus:var(--ink)}
-.pcontact__card a{color:var(--ink)}
+.pcontact__card a{color:var(--ink);overflow-wrap:anywhere}
+.pcontact>*{min-width:0}
 .pcontact__card .muted{color:#3a3a55}
 .boiler{margin-top:clamp(32px,5vw,64px);padding-top:24px;border-top:2px solid var(--text);display:grid;gap:14px;justify-items:start}
 .boiler h3{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--h)}
@@ -737,7 +738,7 @@ button.vposter:active{transform:scale(.98)}
 @media (max-width:960px){
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .spec,.bio,.pcontact{grid-template-columns:1fr}
+  .spec,.bio,.pcontact{grid-template-columns:minmax(0,1fr)}
   .kit__p--a,.kit__p--b,.kit__p--c,.kit__rules{grid-column:1/-1}
   .teaser{grid-template-columns:repeat(2,minmax(0,1fr))}
   .teaser__a,.teaser__b,.teaser__c,.teaser__d{grid-column:auto;grid-row:auto}
