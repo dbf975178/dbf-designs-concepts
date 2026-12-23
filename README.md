@@ -1,6 +1,6 @@
 # DBF Design concept sites
 
-Seven fictional campaign websites for Democratic and progressive clients: city council, ballot measure, mayoral movement, U.S. Senate, county party, state party and governor.
+Seven fictional campaign websites for Democratic, nonpartisan and independent campaigns: city council, ballot measure, mayoral movement, U.S. Senate, county party, state party and governor.
 
 All names, committees and places are invented.
 
