@@ -101,7 +101,7 @@
       "SUMMARY:" + icsEsc(e.title[lang()]), "LOCATION:" + icsEsc(e.place), "DESCRIPTION:" + icsEsc(e.desc[lang()]), "END:VEVENT"];
   };
   var download = function (name, events) {
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Designs//Cedar County Democrats concept//EN", "CALSCALE:GREGORIAN"];
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Design//Cedar County Democrats concept//EN", "CALSCALE:GREGORIAN"];
     events.forEach(function (e) { lines = lines.concat(vevent(e)); });
     lines.push("END:VCALENDAR");
     var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });

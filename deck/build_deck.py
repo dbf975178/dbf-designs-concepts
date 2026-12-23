@@ -76,7 +76,7 @@ A = parts.append
 A(f'''<section class="s light" style="flex-direction:row;align-items:center;gap:20px">
  <div class="col" style="gap:38px;width:860px;position:relative;z-index:4">
   <p class="eb">Web design for campaigns</p>
-  <h1 style="font-size:206px;font-weight:560;line-height:.9;letter-spacing:-11px">DBF<br>Designs</h1>
+  <h1 style="font-size:206px;font-weight:560;line-height:.9;letter-spacing:-11px">DBF<br>Design</h1>
   <p class="lead" style="max-width:740px">Custom websites for Democratic and progressive candidates, parties and causes. Built around your race, never a template.</p>
   <a class="pill" href="{BASE}">See the live work<i>&#8599;</i></a>
  </div>
@@ -276,7 +276,7 @@ A(f'''<section class="s butter" style="flex-direction:row;gap:100px;align-items:
 
 # 19 ABOUT
 A(f'''<section class="s light" style="flex-direction:row;align-items:center;gap:80px">
- <div class="col fx" style="gap:34px"><p class="eb pk">About</p><h2 style="font-size:112px;letter-spacing:-6px">One designer.<br>Start to finish.</h2><p class="lead">DBF Designs is David Friedman, a web designer who designs, builds and launches every site himself, so you talk to the person doing the work.</p>
+ <div class="col fx" style="gap:34px"><p class="eb pk">About</p><h2 style="font-size:112px;letter-spacing:-6px">One designer.<br>Start to finish.</h2><p class="lead">DBF Design is David Friedman, a web designer who designs, builds and launches every site himself, so you talk to the person doing the work.</p>
  <div class="row" style="gap:14px;flex-wrap:wrap;font-size:26px;font-weight:560"><span style="padding:14px 26px;border-radius:999px;background:var(--mint)">Design</span><span style="padding:14px 26px;border-radius:999px;background:var(--butter)">Development</span><span style="padding:14px 26px;border-radius:999px;background:var(--sky)">Security</span><span style="padding:14px 26px;border-radius:999px;background:var(--pink)">Launch and care</span></div></div>
  <div style="position:relative;width:820px;height:800px;flex:none">
   <div style="position:absolute;inset:50px 20px 20px 60px;border-radius:44px;background:var(--co);transform:rotate(4deg)"></div>
@@ -295,7 +295,7 @@ A(f'''<section class="s dark" style="justify-content:center;gap:40px">
  <p class="pg"></p>
 </section>''')
 
-html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DBF Designs: Capabilities</title>'
+html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DBF Design: Capabilities</title>'
         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;560;600&family=Geist+Mono:wght@500&family=Bricolage+Grotesque:wght@600;700;800&family=Anton&family=Barlow+Condensed:wght@800&family=Libre+Franklin:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">'
         '<style>' + CSS + '</style></head><body>' + "\n".join(parts) + '</body></html>')
 open("deck.html", "w").write(html)

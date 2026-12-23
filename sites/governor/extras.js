@@ -235,7 +235,7 @@ window.I18N.en=Object.assign(window.I18N.en,{
 "x233": "Fact sheet.",
 "x234": "Quick facts for stories and captions.",
 "x235": "Boilerplate.",
-"x236": "Wren Ashcombe is a respiratory therapist from Dunmore and a candidate for Governor. After fourteen years at the bedside and four on the county health board, she is running to lower costs, raise wages and make care affordable. Ashcombe for Governor is a fictional campaign created for illustration by DBF Designs.",
+"x236": "Wren Ashcombe is a respiratory therapist from Dunmore and a candidate for Governor. After fourteen years at the bedside and four on the county health board, she is running to lower costs, raise wages and make care affordable. Ashcombe for Governor is a fictional campaign created for illustration by DBF Design.",
 "x237": "Press contact.",
 "x238": "Reporters get a reply within one business day. Email addresses and numbers here are fictional."
 });
@@ -475,7 +475,7 @@ window.I18N.es=Object.assign(window.I18N.es,{
 "x233": "Ficha técnica.",
 "x234": "Datos rápidos para notas y pies de foto.",
 "x235": "Texto base.",
-"x236": "Wren Ashcombe es terapeuta respiratoria de Dunmore y candidata a gobernadora. Tras catorce años junto a los pacientes y cuatro en la junta de salud del condado, se postula para bajar los costos, subir los salarios y hacer accesible la atención médica. Ashcombe for Governor es una campaña ficticia creada con fines ilustrativos por DBF Designs.",
+"x236": "Wren Ashcombe es terapeuta respiratoria de Dunmore y candidata a gobernadora. Tras catorce años junto a los pacientes y cuatro en la junta de salud del condado, se postula para bajar los costos, subir los salarios y hacer accesible la atención médica. Ashcombe for Governor es una campaña ficticia creada con fines ilustrativos por DBF Design.",
 "x237": "Contacto de prensa.",
 "x238": "Los periodistas reciben respuesta en un día hábil. Los correos y números aquí son ficticios."
 });

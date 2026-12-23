@@ -37,7 +37,7 @@
   var icsStamp = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; };
   function downloadICS(id, title, start, end, place, desc) {
     var n = new Date();
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Designs//Cedar County Democrats concept//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Design//Cedar County Democrats concept//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
       "UID:" + id + "@cedar-county-concept.example", "DTSTAMP:" + n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + "T" + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + "00Z",
       "DTSTART:" + icsStamp(start), "DTEND:" + icsStamp(end), "SUMMARY:" + icsEsc(title), "LOCATION:" + icsEsc(place), "DESCRIPTION:" + icsEsc(desc), "END:VEVENT", "END:VCALENDAR"];
     var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });

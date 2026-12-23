@@ -1,4 +1,4 @@
-# DBF Designs concept sites
+# DBF Design concept sites
 
 Seven fictional campaign websites for Democratic and progressive clients: city council, ballot measure, mayoral movement, U.S. Senate, county party, state party and governor.
 
@@ -20,4 +20,4 @@ All imagery in the samples is original illustration drawn for this project. The 
 - `assets/`: shared script and image credits
 - `previews/`: gallery thumbnails
 
-Built by DBF Designs.
+Built by DBF Design.

@@ -1,4 +1,4 @@
-/* DBF Designs concept sites: shared interaction layer.
+/* DBF Design concept sites: shared interaction layer.
    Vanilla JS, no dependencies. Every behavior is opt-in through data attributes.
    Sites may define window.I18N = { en:{key:"text"}, es:{key:"texto"} } before loading this file. */
 (function () {

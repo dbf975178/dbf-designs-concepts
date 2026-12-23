@@ -73,10 +73,10 @@ window.I18N={
 "t68": "Menu",
 "t69": "Footer",
 "t70": "Paid for by Ashcombe for Governor. Not authorized by any other candidate or committee.",
-"t71": "Concept design by DBF Designs. Fictional candidate for illustration. Any resemblance to real people or organizations is coincidental.",
+"t71": "Concept design by DBF Design. Fictional candidate for illustration. Any resemblance to real people or organizations is coincidental.",
 "t72": "Privacy",
 "t73": "Accessibility",
-"t74": "Illustration: DBF Designs.",
+"t74": "Illustration: DBF Design.",
 "t75": "A family's budget breaks at rent, power, food and childcare. These four commitments go after each one, with a price tag and a plan to pay for it.",
 "t76": "Rent",
 "t77": "Cap yearly rent increases at 4 percent or inflation, whichever is lower, in buildings with more than 12 units.",
@@ -399,10 +399,10 @@ window.I18N={
 "t68": "Menú",
 "t69": "Pie de página",
 "t70": "Pagado por Ashcombe para la gobernación. No autorizado por ningún otro candidato ni comité.",
-"t71": "Diseño conceptual de DBF Designs. Candidata ficticia con fines ilustrativos. Cualquier parecido con personas u organizaciones reales es pura coincidencia.",
+"t71": "Diseño conceptual de DBF Design. Candidata ficticia con fines ilustrativos. Cualquier parecido con personas u organizaciones reales es pura coincidencia.",
 "t72": "Privacidad",
 "t73": "Accesibilidad",
-"t74": "Ilustración: DBF Designs.",
+"t74": "Ilustración: DBF Design.",
 "t75": "El presupuesto de una familia se rompe en la renta, la luz, la comida y el cuidado infantil. Estos cuatro compromisos atacan cada uno, con su costo y un plan para pagarlo.",
 "t76": "Renta",
 "t77": "Limitar los aumentos anuales de renta a 4 por ciento o la inflación, lo que sea menor, en edificios de más de 12 unidades.",
@@ -822,7 +822,7 @@ window.I18N={
   function stamp() { var d = new Date(); function p(n) { return String(n).padStart(2, "0"); } return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + "T" + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z"; }
   function downloadIcs(o) {
     var uid = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Designs//Ashcombe Concept//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Design//Ashcombe Concept//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
       "UID:" + uid + "@ashcombe.example", "DTSTAMP:" + stamp(), "DTSTART:" + o.start, "DTEND:" + o.end,
       "SUMMARY:" + icsEsc(o.title), "LOCATION:" + icsEsc(o.loc || ""), "DESCRIPTION:" + icsEsc(t("ics_desc")), "END:VEVENT", "END:VCALENDAR"];
     var blob = new Blob([lines.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
@@ -927,8 +927,8 @@ window.I18N={
 
   /* Yard sign generator: canvas poster, PNG via toBlob. */
   var POSTER = {
-    en: { backs: "{s} backs", neighbors: "Neighbors back", forGov: "for Governor", lines: ["Costs", "down.", "Wages", "up."], paid: "Paid for by Ashcombe for Governor. Not authorized by any other candidate or committee.", fict: "Concept design by DBF Designs. Fictional candidate for illustration." },
-    es: { backs: "{s} apoya a", neighbors: "Los vecinos apoyan a", forGov: "para la gobernación", lines: ["Costos", "abajo.", "Salarios", "arriba."], paid: "Pagado por Ashcombe para la gobernación. No autorizado por ningún otro candidato ni comité.", fict: "Diseño conceptual de DBF Designs. Candidata ficticia con fines ilustrativos." }
+    en: { backs: "{s} backs", neighbors: "Neighbors back", forGov: "for Governor", lines: ["Costs", "down.", "Wages", "up."], paid: "Paid for by Ashcombe for Governor. Not authorized by any other candidate or committee.", fict: "Concept design by DBF Design. Fictional candidate for illustration." },
+    es: { backs: "{s} apoya a", neighbors: "Los vecinos apoyan a", forGov: "para la gobernación", lines: ["Costos", "abajo.", "Salarios", "arriba."], paid: "Pagado por Ashcombe para la gobernación. No autorizado por ningún otro candidato ni comité.", fict: "Diseño conceptual de DBF Design. Candidata ficticia con fines ilustrativos." }
   };
   var COLORS = {
     ink: { bg: "#161412", fg: "#F2EFE6", hot: "#FF7A5C", dot: "rgba(242,239,230,0.13)" },
