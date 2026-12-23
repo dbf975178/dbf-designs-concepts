@@ -236,7 +236,7 @@
       var d1 = mk(st.y, st.m, 1), L = lang();
       label.textContent = fmtDate(d1, { month: "long", year: "numeric" });
       var evs = monthEvents(); empty.hidden = evs.length > 0;
-      var dows = ""; for (var i = 0; i < 7; i++) dows += '<div class="cal-dow" role="columnheader">' + esc(fmtDate(mk(2021, 1, 3 + i), { weekday: "short" })) + "</div>";
+      var dows = ""; for (var i = 0; i < 7; i++) dows += '<div class="cal-dow">' + esc(fmtDate(mk(2021, 1, 3 + i), { weekday: "short" })) + "</div>";
       var lead = d1.getDay(), dim = new Date(st.y, st.m, 0).getDate(), html = dows, cellsN = Math.ceil((lead + dim) / 7) * 7;
       for (var k = 0; k < cellsN; k++) {
         var dn = k - lead + 1, inM = dn >= 1 && dn <= dim;
@@ -247,7 +247,7 @@
         html += '<div class="cal-day' + (inM ? "" : " out") + (isT ? " today" : "") + (de.length ? " has-ev" : "") + '" data-date="' + iso + '"' + a11y + '><span class="n">' + dd.getDate() + "</span>" +
           de.map(function (e) { return '<button type="button" class="cal-ev" data-cat="' + e.cat + '" data-id="' + e.id + '" title="' + esc(evTitle(e)) + '"' + (narrow.matches ? ' tabindex="-1" aria-hidden="true"' : "") + ">" + esc(fmtTime(evStart(e)).replace(":00", "").replace(" ", "").toLowerCase() + " " + evTitle(e)) + "</button>"; }).join("") + "</div>";
       }
-      cm.innerHTML = '<div class="cal-grid" role="grid" aria-label="' + esc(label.textContent) + '">' + html + "</div>";
+      cm.innerHTML = '<div class="cal-grid" role="group" aria-label="' + esc(label.textContent) + '">' + html + "</div>";
       list.innerHTML = evs.map(function (e) {
         var s = evStart(e);
         return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + " to " + fmtTime(evEnd(e)) + ", " + e.place) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t("js.rsvp")) + "</button></div>";
