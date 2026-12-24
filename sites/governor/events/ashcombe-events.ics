@@ -11,7 +11,8 @@ DTSTART:20270116T110000
 DTEND:20270116T130000
 SUMMARY:Costs Down Rally
 LOCATION:Pier 9 Lot\, Quay Street\, Port Alder
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-2@ashcombeforgovernor.example
@@ -20,7 +21,8 @@ DTSTART:20270126T183000
 DTEND:20270126T200000
 SUMMARY:Care You Can Afford Town Hall
 LOCATION:Millbrook Public Library\, Hall B\, Millbrook Falls
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-3@ashcombeforgovernor.example
@@ -29,7 +31,8 @@ DTSTART:20270130T093000
 DTEND:20270130T123000
 SUMMARY:Saturday Canvass Launch
 LOCATION:Dunmore Fire Hall\, Dunmore
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-4@ashcombeforgovernor.example
@@ -38,7 +41,8 @@ DTSTART:20270207T090000
 DTEND:20270207T103000
 SUMMARY:Wages Up Breakfast Rally
 LOCATION:Saltmarsh Diner\, Saltmarsh
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-5@ashcombeforgovernor.example
@@ -47,7 +51,8 @@ DTSTART:20270211T190000
 DTEND:20270211T203000
 SUMMARY:Rural Clinics Town Hall
 LOCATION:Cedar Ford Grange Hall\, Cedar Ford
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-6@ashcombeforgovernor.example
@@ -56,7 +61,8 @@ DTSTART:20270308T190000
 DTEND:20270308T200000
 SUMMARY:Ask Wren: Statewide Online Town Hall
 LOCATION:Online. The link arrives after you RSVP.
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-7@ashcombeforgovernor.example
@@ -65,7 +71,8 @@ DTSTART:20270320T140000
 DTEND:20270320T160000
 SUMMARY:Trades Hall Rally
 LOCATION:Millbrook Trades Hall\, Millbrook Falls
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-8@ashcombeforgovernor.example
@@ -74,7 +81,8 @@ DTSTART:20270401T180000
 DTEND:20270401T193000
 SUMMARY:Housing and Rent Town Hall
 LOCATION:Dunmore Community Center\, Dunmore
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-9@ashcombeforgovernor.example
@@ -83,6 +91,7 @@ DTSTART:20270417T100000
 DTEND:20270417T140000
 SUMMARY:River Counties Weekend of Action
 LOCATION:Cedar Ford Library lawn\, Cedar Ford
-DESCRIPTION:Example event from the Ashcombe for Governor concept site. Details are placeholders.
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
 END:VEVENT
 END:VCALENDAR
