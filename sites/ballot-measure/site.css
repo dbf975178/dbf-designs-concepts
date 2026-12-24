@@ -91,6 +91,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hdr>.btn{margin-left:auto}
   .nav-toggle{display:grid}
   .nav-open .site-header{position:fixed;top:0;left:0;right:0}
+  .nav-open .site-header+main{margin-top:calc(var(--hdr) + 2px)}
   .site-nav{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;margin:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:20px;padding:20px clamp(20px,4vw,56px) 32px;background:var(--bg);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:transform .45s var(--spring),opacity .3s,visibility .45s}
   .site-nav.is-open{opacity:1;visibility:visible;transform:none}
   .site-nav ul{flex-direction:column;gap:0}
