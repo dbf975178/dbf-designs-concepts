@@ -158,7 +158,7 @@ window.I18N={"en": {"sms.consent": "By giving your mobile number you agree to ge
     var title = es ? d.titleEs : d.title, loc = es ? d.locEs : d.loc;
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Yes on 12 concept//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
       "UID:" + d.uid + "@yeson12.example", "DTSTAMP:20261116T120000Z", "DTSTART:" + d.date + "T" + d.start + "00", "DTEND:" + d.date + "T" + d.end + "00",
-      "SUMMARY:" + esc(title), "LOCATION:" + esc(loc), "DESCRIPTION:" + esc(tr("js_ics_desc")), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      "SUMMARY:" + esc(title), "LOCATION:" + esc(loc), "DESCRIPTION:" + esc(tr("js_ics_desc")), "END:VEVENT", "END:VCALENDAR"].map(function (l) { return l.replace(/(.{60})(?=.)/g, "$1\r\n "); }).join("\r\n");
     var blob = new Blob([L], { type: "text/calendar;charset=utf-8" });
     var a = doc.createElement("a"); a.href = URL.createObjectURL(blob); a.download = d.uid + ".ics";
     doc.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);

@@ -39,7 +39,8 @@
     var start = Date.now(), opened = false, timer = 0;
     function open() {
       if (opened || sget("bm:pop")) return;
-      if ($("dialog[open]") || root.classList.contains("nav-open")) { timer = setTimeout(open, 4000); return; }
+      var a = doc.activeElement;
+      if ($("dialog[open]") || root.classList.contains("nav-open") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { timer = setTimeout(open, 4000); return; }
       opened = true;
       try { d.showModal(); } catch (e) {}
     }
