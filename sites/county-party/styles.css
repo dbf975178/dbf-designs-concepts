@@ -6,7 +6,7 @@
   --band:#10285C;--band-ink:#F2F6FF;--band-mute:#C5D3F5;--band-rule:#2D4783;
   --map1:#BCD0FF;--map2:#9DB9FF;--map-line:#F7F9FE;--ok:#14663F;--err:#B3261E;
   --shadow:0 24px 48px -28px rgba(16,40,92,.45);
-  --r:12px;--r-sm:8px;--hh:72px;--ease:cubic-bezier(.16,1,.3,1);
+  --r:20px;--r-sm:12px;--hh:72px;--ease:cubic-bezier(.16,1,.3,1);
   --wrap:1240px;--gut:clamp(16px,4vw,48px);
   color-scheme:light;
 }
@@ -527,3 +527,80 @@ dialog[open]{animation:dlg .5s var(--ease)}
 :root[data-theme="dark"] .site-footer .field input:not([aria-invalid="true"]){border-color:#6A82C2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field,:root:not([data-theme="light"]) .input{--rule:#6A82C2}:root:not([data-theme="light"]) .site-footer .field input:not([aria-invalid="true"]){border-color:#6A82C2}}
 .site-header .logo{min-height:44px}
+
+
+/* ===== Rounded, friendly shapes: pill buttons, soft panels ===== */
+.btn,.chip,.seg,.icon-btn,.zipform input{border-radius:999px}
+.seg button{border-radius:999px}
+.cal-ev{border-radius:9px}
+
+/* Home: the committee's working schedule */
+.home .hero{min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);padding-block:clamp(28px,3.4vw,48px)}
+html:has(.notice:not([hidden])) .home .hero{min-height:0}
+.home .hero::before{display:none}
+.home .hero-map{order:-1;margin:0 0 0 calc(-.45*var(--hp))}
+.home .hero-copy{background:var(--surface);border-radius:32px;padding:clamp(24px,3.4vw,48px);box-shadow:var(--shadow)}
+.home .hero h1{font-size:clamp(2.2rem,3.7vw,3.4rem);line-height:1.02;margin-bottom:16px}
+.home .zipform input{border-color:var(--field-line)}
+:root{--field-line:#7489BA}
+:root[data-theme="dark"]{--field-line:#6A82C2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-line:#6A82C2}}
+@media (max-width:900px){.home .hero{grid-template-columns:minmax(0,1fr);padding-block:20px 24px}.home .hero-map{order:0;margin:0}}
+
+.sched{padding-block:clamp(40px,5vw,72px)}
+.sched .cal-nav h2{order:-1;min-width:0;margin:0 14px 0 0;text-align:left;font-size:clamp(2rem,4.2vw,3.5rem)}
+.sched .cal-nav h2::first-letter{text-transform:uppercase}
+.sched-grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:clamp(20px,2.4vw,32px);align-items:start}
+.sched .cal-grid{border:0;gap:6px;background:none}
+.sched .cal-dow{border:0;background:none;padding:4px 10px;text-align:left}
+.sched .cal-day{border:0;border-radius:14px;background:var(--tint);min-height:112px;padding:8px}
+.sched .cal-day.out{background:transparent;opacity:1}
+.sched .cal-day.out .n{color:var(--mute);font-weight:600}
+.sched .cal-day.has-ev{background:var(--surface);box-shadow:inset 0 0 0 2px var(--rule)}
+.sched .cal-ev{white-space:normal;padding:6px 9px;font-size:.82rem;line-height:1.22}
+.sched-side{display:grid;gap:22px}
+.sched .next-card{border-radius:24px;padding:24px;gap:16px}
+.sched .next-card::after{display:none}
+.next-label{font-weight:700;color:var(--band-mute)}
+.sched .next-card .big{font-size:4.6rem;margin:6px 0 10px}
+.vote-by h3{padding-bottom:10px}
+.vote-by ul{list-style:none;padding:0}
+.vote-by li{border-top:1px solid var(--rule)}
+.vote-by a{display:flex;align-items:center;min-height:46px;font-weight:700}
+@media (max-width:1000px){.sched-grid{grid-template-columns:minmax(0,1fr)}.sched-side{grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:760px){
+  .sched .cal-grid{gap:4px}
+  .sched .cal-day{min-height:56px;padding:5px;border-radius:10px}
+  .sched .cal-ev{font-size:0;padding:0}
+  .sched .cal-dow{padding:4px 0;text-align:center}
+  .sched .ev-row{border-top-width:1px;padding:16px 0}
+  .sched-side{grid-template-columns:minmax(0,1fr)}
+}
+.home .ballot{border-radius:28px;overflow:hidden}
+.home .ballot-wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.home .ballot-side .drawing{margin-top:28px;aspect-ratio:16/11;border-radius:28px;object-position:46% 0}
+@media (max-width:1000px){.home .ballot-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Captain vacancies: a gold panel inside the page, not a full-width band */
+.capt{padding-bottom:0}
+.capt .gap-grid{max-width:calc(var(--wrap) - 2*var(--gut));background:var(--gold);color:var(--gold-ink);border-radius:32px;padding:clamp(24px,4vw,56px)}
+.capt .gap-n{color:var(--gold-ink)}
+.capt h2,.capt p{color:var(--gold-ink)}
+.capt .btn-gold{background:var(--gold-ink);color:#fff}
+.capt .gap-chips a{background:#FFF7E0;border-color:transparent;color:var(--gold-ink)}
+.capt .gap-chips a:hover{border-color:var(--gold-ink)}
+.capt .gap-chips small{color:#4B4730}
+.capt .gap-chips i{color:var(--gold-ink)}
+.capt :focus-visible{outline-color:var(--gold-ink)}
+@media (max-width:1340px){.capt .gap-grid{width:calc(100% - 2*var(--gut))}}
+.field input,.field select,.field textarea,.input,.check input{--rule:var(--field-line)}
+.cal-legend>span:first-child i{background:var(--band)!important}
+:root[data-theme="dark"] .cal-legend>span:first-child i{background:#2A4590!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cal-legend>span:first-child i{background:#2A4590!important}}
+.sched .cal-list:not([hidden])~.cal-legend{display:none}
+@media (max-width:760px){.sched .next-card{display:none}.sched-side{margin-top:12px}}
+.cal-bar .seg button{padding-inline:14px}
+/* Open phone menu: header and its close button stay above the links */
+html:has(.nav.is-open) .notice{visibility:hidden}
+html:has(.nav.is-open) .site-header{--hh:64px;position:fixed;left:0;right:0;top:0}
+html:has(.nav.is-open) .site-header .nav{top:64px}

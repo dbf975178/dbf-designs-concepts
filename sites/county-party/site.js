@@ -119,11 +119,9 @@
     var td = today(), fut = D.events.filter(function (e) { return parseISO(e.date) >= td; });
     return fut.length >= 1 ? fut : D.events.slice();
   }
-  var upBox = $("[data-upcoming]");
+  var nextDay = $("[data-nm-day]");
   function renderHome() {
-    if (!upBox) return;
-    var list = upcoming();
-    var dayN = $("[data-nm-day]");
+    var list = upcoming(), dayN = nextDay;
     var m = list.filter(function (e) { return e.cat === "meeting"; })[0];
     if (m && dayN) {
       var s = evStart(m);
@@ -131,12 +129,8 @@
       $("[data-nm-when]").textContent = t("js.nmwhen", { date: fmtDate(s, { weekday: "long", month: "long", day: "numeric" }), time: fmtTime(s), place: m.place });
       var lk = $("[data-nm-link]"); lk.href = "calendar/?event=" + m.id; lk.textContent = t("js.rsvp");
     }
-    upBox.innerHTML = list.slice(0, 4).map(function (e) {
-      var s = evStart(e);
-      return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc((fmtDate(s, { weekday: "short" }) + ", " + fmtDate(s, { month: "short" })).replace(/\./g, "").toUpperCase()) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + ", " + e.place) + '</span></div><a class="btn btn-primary btn-sm" href="calendar/?event=' + e.id + '">' + esc(t("js.rsvp")) + "</a></div>";
-    }).join("");
   }
-  if (upBox) { renderHome(); renderers.push(renderHome); }
+  if (nextDay) { renderHome(); renderers.push(renderHome); }
 
   /* FIND */
   var ff = $("[data-finder]");
@@ -230,7 +224,8 @@
     var td = today();
     if (first) { st.y = +first.date.slice(0, 4); st.m = +first.date.slice(5, 7); }
     else { var iso = td.getFullYear() + "-" + pad(td.getMonth() + 1) + "-" + pad(td.getDate()), up = D.events.map(function (e) { return e.date; }).filter(function (d) { return d >= iso; }).sort()[0]; if (up) { st.y = +up.slice(0, 4); st.m = +up.slice(5, 7); } }
-    var narrow = window.matchMedia("(max-width:760px)");
+    var narrow = window.matchMedia("(max-width:760px)"), home = doc.body.classList.contains("home");
+    if (home && narrow.matches) st.view = "list"; /* phones on the home page read the month as a list */
     var monthEvents = function () { return D.events.filter(function (e) { return e.date.slice(0, 7) === st.y + "-" + pad(st.m) && (st.f === "all" || e.cat === st.f); }); };
     function render() {
       var d1 = mk(st.y, st.m, 1), L = lang();
@@ -248,7 +243,7 @@
           de.map(function (e) { return '<button type="button" class="cal-ev" data-cat="' + e.cat + '" data-id="' + e.id + '" title="' + esc(evTitle(e)) + '"' + (narrow.matches ? ' tabindex="-1" aria-hidden="true"' : "") + ">" + esc(fmtTime(evStart(e)).replace(":00", "").replace(/\s/g, "").toLowerCase() + " " + evTitle(e)) + "</button>"; }).join("") + "</div>";
       }
       cm.innerHTML = '<div class="cal-grid" role="group" aria-label="' + esc(label.textContent) + '">' + html + "</div>";
-      list.innerHTML = evs.map(function (e) {
+      list.innerHTML = evs.filter(function (e) { return !home || parseISO(e.date) >= td; }).map(function (e) {
         var s = evStart(e);
         return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e)) + ", " + e.place) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t("js.rsvp")) + "</button></div>";
       }).join("");
@@ -289,14 +284,15 @@
     list.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-id]"); if (b) openEvents(D.events.filter(function (e) { return e.id === b.getAttribute("data-id"); })); });
     $("[data-prev]").addEventListener("click", function () { st.m--; if (st.m < 1) { st.m = 12; st.y--; } render(); });
     $("[data-next-m]").addEventListener("click", function () { st.m++; if (st.m > 12) { st.m = 1; st.y++; } render(); });
-    $("[data-today]").addEventListener("click", function () { st.y = td.getFullYear(); st.m = td.getMonth() + 1; render(); });
+    var tb = $("[data-today]"); if (tb) tb.addEventListener("click", function () { st.y = td.getFullYear(); st.m = td.getMonth() + 1; render(); });
     $$("[data-view]").forEach(function (b) { b.addEventListener("click", function () { st.view = b.getAttribute("data-view"); $$("[data-view]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.classList.toggle("is-on", x === b); }); render(); }); });
     $$("[data-f]").forEach(function (b) { b.addEventListener("click", function () { st.f = b.getAttribute("data-f"); $$("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); render(); }); });
-    $("[data-view=month]").classList.add("is-on");
+    $$("[data-view]").forEach(function (b) { var on = b.getAttribute("data-view") === st.view; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     narrow.addEventListener ? narrow.addEventListener("change", render) : narrow.addListener(render);
     renderers.push(render);
     render();
     if (first) openEvents([first]);
+    var nl = $("[data-nm-link]"); if (nl) nl.addEventListener("click", function (e) { var id = nl.href.split("event=")[1], ev = D.events.filter(function (x) { return x.id === id; }); if (ev.length) { e.preventDefault(); openEvents(ev); } });
   })();
 
   /* GET INVOLVED: show which precinct a ZIP maps to after a demo form succeeds. */
