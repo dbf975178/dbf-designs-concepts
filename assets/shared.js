@@ -267,12 +267,12 @@
     });
   }
 
-  /* Dialog: <button data-open-modal="rsvp"> + <dialog id="rsvp"> with <button data-close-modal>. Optional data-fill on opener fills [data-modal-title]. */
+  /* Dialog: <button data-open-modal="rsvp"> + <dialog id="rsvp"> with <button data-close-modal>. Optional data-fill (and data-fill-es) on opener fills [data-modal-title]. */
   function initModal() {
     $$("[data-open-modal]").forEach(function (b) {
       b.addEventListener("click", function () {
         var d = doc.getElementById(b.getAttribute("data-open-modal")); if (!d) return;
-        var t = b.getAttribute("data-fill"); var slot = $("[data-modal-title]", d); if (t && slot) slot.textContent = t;
+        var t = (root.getAttribute("lang") === "es" && b.getAttribute("data-fill-es")) || b.getAttribute("data-fill"); var slot = $("[data-modal-title]", d); if (t && slot) slot.textContent = t;
         var ok = $("[data-success]", d); var f = $("form", d); if (ok) ok.hidden = true; if (f) f.hidden = false;
         if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
       });
