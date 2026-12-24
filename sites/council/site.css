@@ -787,3 +787,5 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-decoratio
 .vp-len{position:absolute;right:16px;bottom:14px;z-index:2;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;font-size:.85rem;font-weight:700}
 
 #video h2{padding-right:44px}
+
+dialog[data-scroll-popup] h2,dialog[data-scroll-popup] h3{padding-right:40px}
