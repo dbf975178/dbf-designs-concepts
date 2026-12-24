@@ -28,11 +28,14 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 'Barlow','B Fallback',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
 [hidden]{display:none!important}
-h1,h2,h3,h4{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:800;line-height:.94;letter-spacing:.004em;margin:0;text-wrap:balance}
+/* Fallbacks sized to match the web fonts, so headings do not rewrap when they arrive. */
+@font-face{font-family:'BC Fallback';src:local('Arial Bold'),local('Arial');size-adjust:78.3%}
+@font-face{font-family:'B Fallback';src:local('Arial');size-adjust:96.9%}
+h1,h2,h3,h4{font-family:'Barlow Condensed','BC Fallback',system-ui,sans-serif;font-weight:800;line-height:.94;letter-spacing:.004em;margin:0;text-wrap:balance}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -959,4 +962,5 @@ h1,h2,h3,h4{font-weight:700;line-height:1.02;letter-spacing:-.005em}
 html:has(.nav.is-open) .notice{visibility:hidden}
 html:has(.nav.is-open) .site-header{position:fixed;left:0;right:0;top:0;background:var(--bg);border-bottom-color:var(--line)}
 html:has(.nav.is-open) .site-header .hdr{height:64px}
+@media (max-width:1240px){html:has(.nav.is-open) .site-header+main{margin-top:73px}html:has(.nav.is-open) .site-header.is-stuck+main{margin-top:65px}}
 .nav.is-open a{font-size:1.625rem}
