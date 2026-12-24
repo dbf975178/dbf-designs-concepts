@@ -847,3 +847,5 @@ a.link:has(>i):has(>span){text-decoration:none}a.link:has(>i)>span{text-decorati
 .cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:800 1.02rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:calc(var(--r) - 4px)}
 .cal-pop a:hover,.cal-pop button:hover{background:var(--bg2)}
 .cal-open{position:relative;z-index:8}
+
+@media (max-width:520px){.watch .vposter .play{left:clamp(20px,3vw,36px);top:24px;margin:0;width:60px;height:60px;font-size:1.6rem}}
