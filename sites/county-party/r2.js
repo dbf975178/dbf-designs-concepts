@@ -100,7 +100,7 @@
     var all = D.events.filter(function (e) { return parseISO(e.date) >= td; });
     if (!all.length) all = D.events.slice();
     var list = function () { return all.filter(function (e) { return filter === "all" || e.cat === filter; }); };
-    var spots = function (e) { var n = parseInt(e.id.slice(1), 10); return n % 6 === 0 ? 0 : (n * 7) % 23 + 3; };
+    var spots = window.CPSpots;
     var fmtT = function (d) { return d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit" }).replace(/([ap])\.\s?m\./g, "$1.\u00a0m."); };
     function render() {
       var l = list(), part = l.slice(0, shown);

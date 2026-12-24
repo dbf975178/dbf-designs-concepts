@@ -119,6 +119,9 @@
     var td = today(), fut = D.events.filter(function (e) { return parseISO(e.date) >= td; });
     return fut.length >= 1 ? fut : D.events.slice();
   }
+  /* Open places per event, shared with the calendar feed in r2.js; 0 means waitlist only. */
+  window.CPSpots = function (e) { var n = parseInt(e.id.slice(1), 10); return n % 6 === 0 ? 0 : (n * 7) % 23 + 3; };
+
   var nextDay = $("[data-nm-day]");
   function renderHome() {
     var list = upcoming(), dayN = nextDay;
@@ -127,7 +130,7 @@
       var s = evStart(m);
       dayN.textContent = s.getDate(); $("[data-nm-title]").textContent = evTitle(m);
       $("[data-nm-when]").textContent = t("js.nmwhen", { date: fmtDate(s, { weekday: "long", month: "long", day: "numeric" }), time: fmtTime(s), place: m.place });
-      var lk = $("[data-nm-link]"); lk.href = "calendar/?event=" + m.id; lk.textContent = t("js.rsvp");
+      var lk = $("[data-nm-link]"); lk.href = "calendar/?event=" + m.id; lk.textContent = t(window.CPSpots(m) ? "js.rsvp" : "fd.wait");
     }
   }
   if (nextDay) { renderHome(); renderers.push(renderHome); }
@@ -245,19 +248,19 @@
       cm.innerHTML = '<div class="cal-grid" role="group" aria-label="' + esc(label.textContent) + '">' + html + "</div>";
       list.innerHTML = evs.filter(function (e) { return !home || parseISO(e.date) >= td; }).map(function (e) {
         var s = evStart(e);
-        return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e)) + ", " + e.place) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t("js.rsvp")) + "</button></div>";
+        return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e)) + ", " + e.place) + (window.CPSpots(e) ? "" : "<br>" + esc(t("fd.full"))) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t(window.CPSpots(e) ? "js.rsvp" : "fd.wait")) + "</button></div>";
       }).join("");
       cm.hidden = st.view !== "month"; list.hidden = st.view !== "list";
     }
     function openEvents(arr) {
       body.innerHTML = arr.map(function (e) {
-        var s = evStart(e);
-        return '<section class="ev-sec" data-ev="' + e.id + '"><h2>' + esc(evTitle(e)) + '</h2><div class="ev-meta"><span>' + icon("calendar-blank") + esc(fmtDate(s, { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</span><span>" + icon("clock") + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e))) + "</span><span>" + icon("map-pin") + esc(e.place) + "</span></div><p>" + esc(e.desc[lang()]) + "</p>" +
-          '<div class="ev-acts"><button type="button" class="btn btn-primary btn-sm" data-act="rsvp">' + esc(t("js.rsvp")) + '</button><button type="button" class="btn btn-ghost btn-sm" data-act="ics">' + icon("download-simple") + esc(t("js.share")) + "</button></div>" +
-          '<form class="rsvp" hidden novalidate><h3>' + esc(t("js.rsvph")) + '</h3><div class="field"><label for="rn-' + e.id + '">' + esc(window.I18N[lang()]["f.name"]) + '</label><input id="rn-' + e.id + '" name="name" autocomplete="name"><p class="field-error" data-e="name" hidden></p></div>' +
+        var s = evStart(e), full = !window.CPSpots(e);
+        return '<section class="ev-sec" data-ev="' + e.id + '"><h2>' + esc(evTitle(e)) + '</h2><div class="ev-meta"><span>' + icon("calendar-blank") + esc(fmtDate(s, { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</span><span>" + icon("clock") + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e))) + "</span><span>" + icon("map-pin") + esc(e.place) + "</span></div><p>" + esc(e.desc[lang()]) + "</p>" + (full ? "<p><b>" + esc(t("fd.full")) + "</b></p>" : "") +
+          '<div class="ev-acts"><button type="button" class="btn btn-primary btn-sm" data-act="rsvp">' + esc(t(full ? "fd.wait" : "js.rsvp")) + '</button><button type="button" class="btn btn-ghost btn-sm" data-act="ics">' + icon("download-simple") + esc(t("js.share")) + "</button></div>" +
+          '<form class="rsvp" hidden novalidate><h3>' + esc(t(full ? "fd.wait" : "js.rsvph")) + '</h3><div class="field"><label for="rn-' + e.id + '">' + esc(window.I18N[lang()]["f.name"]) + '</label><input id="rn-' + e.id + '" name="name" autocomplete="name"><p class="field-error" data-e="name" hidden></p></div>' +
           '<div class="field"><label for="rm-' + e.id + '">' + esc(window.I18N[lang()]["f.email"]) + '</label><input id="rm-' + e.id + '" name="email" type="email" autocomplete="email"><p class="field-error" data-e="email" hidden></p></div>' +
           '<div class="field"><label for="rg-' + e.id + '">' + esc(t("js.guests")) + '</label><select id="rg-' + e.id + '" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>' +
-          '<button class="btn btn-primary btn-sm" type="submit">' + esc(t("js.send")) + '</button></form><div class="success" data-ok hidden tabindex="-1"><p></p></div></section>';
+          '<button class="btn btn-primary btn-sm" type="submit">' + esc(t(full ? "fd.wait" : "js.send")) + '</button></form><div class="success" data-ok hidden tabindex="-1"><p></p></div></section>';
       }).join("");
       dlg.setAttribute("aria-label", arr.map(evTitle).join(", "));
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -273,7 +276,7 @@
       var chk = function (n, m) { var er = $("[data-e=" + n + "]", f), v = f.elements[n].value.trim(); var msg = !v ? t("js.req") : (n === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? t("js.emailbad") : ""); er.textContent = msg; er.hidden = !msg; f.elements[n].setAttribute("aria-invalid", msg ? "true" : "false"); if (msg && !bad) bad = f.elements[n]; };
       chk("name"); chk("email"); if (bad) { bad.focus(); return; }
       var sec = f.closest("[data-ev]"), ok = $("[data-ok]", sec);
-      $("p", ok).textContent = t("js.rsvpok", { name: f.elements.name.value.trim() }); f.hidden = true; ok.hidden = false; ok.focus();
+      $("p", ok).textContent = t(window.CPSpots({ id: sec.getAttribute("data-ev") }) ? "js.rsvpok" : "js.waitok", { name: f.elements.name.value.trim() }); f.hidden = true; ok.hidden = false; ok.focus();
     });
     cm.addEventListener("click", function (ev) {
       var chip = ev.target.closest(".cal-ev"), day = ev.target.closest(".cal-day.has-ev");
