@@ -832,3 +832,4 @@ html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
 /* Inner-page pass: focus ring that shows on the yellow and black news cards */
 #main .news-list>.news-row:nth-child(3n+1){--focus:#141416}
 #main .news-list>.news-row:nth-child(3n+2){--focus:#FFD21F}
+h1,h2,h3{text-wrap:balance}
