@@ -870,3 +870,8 @@ fieldset.field{padding:0;border:0}
 /* keep the unrevealed, slightly rotated CTA block from widening narrow screens */
 .cta-band{overflow-x:clip}
 .bio>p+.btn{margin-top:28px}
+/* Second review fixes */
+@media(max-width:479px){html[lang="es"] .hero-h{font-size:36px}}
+[data-theme="dark"] input[type="checkbox"]:not(:focus-visible){color-scheme:dark;outline:1.5px solid currentColor;outline-offset:-1px}
+[data-theme="dark"] input[type="checkbox"]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"]{color-scheme:dark}:root:not([data-theme="light"]) input[type="checkbox"]:not(:focus-visible){outline:1.5px solid currentColor;outline-offset:-1px}}
