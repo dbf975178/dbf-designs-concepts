@@ -207,7 +207,7 @@
       if (!cur) return;
       var c = cur, L = lang();
       $("#cd-ini").textContent = c.ini; $("#cd-name").textContent = c.name;
-      $("#cd-office").textContent = D.offices[c.office][L] + ", " + c.seat; $("#cd-bio").textContent = c.bio[L];
+      $("#cd-office").textContent = D.offices[c.office][L] + ", " + c.seat[L]; $("#cd-bio").textContent = c.bio[L];
       $("#cd-pri").innerHTML = c.pri[L].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
       $("#cd-end").innerHTML = c.end.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
     }
