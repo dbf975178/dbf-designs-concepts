@@ -777,3 +777,9 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-decoratio
 .news-rows .news details{padding:22px 0}
 .news-rows .news:last-child{border-bottom:1px solid var(--line)}
 @media (max-width:760px){.news-rows .news{grid-template-columns:72px minmax(0,1fr);gap:0 16px}}
+
+/* Inner-page pass: field outlines that read in dark mode, 44px checkbox rows, phone-size video poster shapes */
+:root[data-theme="dark"] .field,:root[data-theme="dark"] .money{--line:rgba(241,234,218,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .field,:root:not([data-theme="light"]) .money{--line:rgba(241,234,218,.5)}}
+.int-grid .check{padding-block:9px}
+@media (max-width:700px){.vp-a{width:78%;right:-22%;top:-16%}.vp-b{width:34%;right:auto;left:-9%;top:34%;bottom:auto}}
