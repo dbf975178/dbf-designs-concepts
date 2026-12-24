@@ -34,7 +34,7 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
       "UID:" + b.getAttribute("data-start") + "-" + title.replace(/\W+/g, "").toLowerCase() + "@ellery-concept.example",
       "DTSTAMP:" + stamp, "DTSTART:" + b.getAttribute("data-start"), "DTEND:" + b.getAttribute("data-end"),
       "SUMMARY:" + esc(title), "LOCATION:" + esc(b.getAttribute("data-loc")),
-      "DESCRIPTION:" + esc("Example event from a fictional campaign concept. Not a real event."), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      "DESCRIPTION:" + esc("Example event from a fictional campaign concept. Not a real event."), "END:VEVENT", "END:VCALENDAR"].map(function (l) { return l.replace(/(.{60})(?=.)/g, "$1\r\n "); }).join("\r\n");
   };
   var download = function (b) {
     var blob = new Blob([buildIcs(b)], { type: "text/calendar;charset=utf-8" });
@@ -177,6 +177,16 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
 
   doc.addEventListener("DOMContentLoaded", function () {
 
+    /* Stacked issue cards: keyboard focus inside a pinned card brings that card to the front, so the next card never covers the focused link. */
+    $$(".stack .sc").forEach(function (card, i, all) {
+      card.addEventListener("focusin", function () {
+        if (getComputedStyle(card).position !== "sticky") return;
+        var top = card.parentNode.getBoundingClientRect().top + window.pageYOffset + card.parentNode.clientTop;
+        for (var k = 0; k < all.length; k++) { if (all[k] === card) break; if (all[k].parentNode === card.parentNode) top += all[k].offsetHeight; }
+        if (Math.abs(window.pageYOffset - top) > 4) window.scrollTo(0, top);
+      });
+    });
+
     /* Announcement bar: dismiss is remembered; --bar-h keeps the home hero inside the first screen. */
     var bar = $("[data-nbar]");
     var sizeBar = function () { root.style.setProperty("--bar-h", (bar && bar.offsetParent !== null ? bar.offsetHeight : 0) + "px"); };
@@ -293,7 +303,7 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
       });
       lines.push("END:VCALENDAR");
       var a = doc.createElement("a");
-      a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+      a.href = URL.createObjectURL(new Blob([lines.map(function (l) { return l.replace(/(.{60})(?=.)/g, "$1\r\n "); }).join("\r\n")], { type: "text/calendar;charset=utf-8" }));
       a.download = "ellery-for-senate-events.ics";
       doc.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
