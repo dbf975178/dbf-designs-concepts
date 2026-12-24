@@ -217,7 +217,7 @@
 "sms.ok": "Revisa tu teléfono.",
 "sms.ok2": "Solo demostración: no se envió ningún mensaje. En un sitio real recibirías un mensaje de confirmación.",
 "d.embed": "Contribución segura",
-"d.embed2": "Formulario estilo ActBlue. Demostración: no hay pago real.",
+"d.embed2": "Demostración: no hay pago real.",
 "d.embedfoot": "Las contribuciones a partidos políticos no son deducibles de impuestos. Solo demostración: no se cobra ningún pago real.",
 "ev.feed": "Feed de eventos en vivo al estilo de Mobilize. Datos de ejemplo.",
 "ev.sub": "Suscribirme al calendario",

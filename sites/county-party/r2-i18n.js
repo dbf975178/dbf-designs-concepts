@@ -336,7 +336,7 @@
 "su.p": "Dile a tus vecinos que apoyas a estos ocho candidatos. Elige cómo quieres ayudar.",
 "su.bar": "Tarjeta de simpatizante",
 "emb.sec": "Formulario de contribución seguro",
-"emb.foot": "Demostración: no se cobra ningún pago real. Un sitio real enviaría este paso al procesador de pagos del comité.",
+"emb.foot": "Demostración: no se cobra ningún pago real.",
 "dq.q1": "¿Quién puede pagar cuotas?",
 "dq.a1": "Cualquier residente del condado de Cedar. Las cuotas te hacen miembro con voto en las reuniones del condado.",
 "dq.q2": "¿Puedo dar cada mes?",
