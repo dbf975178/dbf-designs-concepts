@@ -28,9 +28,6 @@
 .site-footer .success{background:rgba(255,255,255,.1);border-left-color:var(--gold-fix);color:var(--band-ink)}
 .site-footer .success h3{color:var(--band-ink)}
 .site-footer .success p{color:var(--band-mute)}
-.powered{margin-top:28px;padding-top:18px;border-top:1px solid var(--band-rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;color:var(--band-mute)}
-.powered b{color:var(--band-ink)}
-.powered small{flex-basis:100%;font-size:.82rem}
 @media (max-width:860px){.fnews{grid-template-columns:1fr}}
 @media (max-width:520px){.fn-form{grid-template-columns:1fr}.fn-form .btn{margin-top:0;width:100%}}
 

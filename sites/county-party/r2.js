@@ -131,7 +131,7 @@
         return '<li class="fi" data-cat="' + e.cat + '"><div class="fi-d"><b>' + s.getDate() + "</b><span>" + esc(s.toLocaleDateString(loc(), { month: "short" }).replace(".", "")) + "</span></div>" +
           '<div class="fi-b"><h3>' + esc(e.title[lang()]) + '</h3><p class="fi-m">' + esc(t("fd.when", { date: s.toLocaleDateString(loc(), { weekday: "long", month: "long", day: "numeric" }), start: fmtT(s), end: fmtT(en) })) + " &middot; " + esc(e.place) + "</p>" +
           '<p class="fi-s">' + esc(sp ? t("fd.spots", { n: sp }) : t("fd.full")) + "</p></div>" +
-          '<div class="fi-a"><button type="button" class="btn btn-primary btn-sm" data-rsvp="' + e.id + '">' + esc(t("fd.rsvp")) + "</button>" +
+          '<div class="fi-a"><button type="button" class="btn btn-primary btn-sm" data-rsvp="' + e.id + '">' + esc(t(sp ? "fd.rsvp" : "fd.wait")) + "</button>" +
           '<div class="fi-links"><button type="button" class="lk" data-ics="' + e.id + '"><i class="ph ph-calendar-plus" aria-hidden="true"></i>' + esc(t("fd.cal")) + "</button>" +
           '<a class="lk" href="' + esc(gcal(e)) + '" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out" aria-hidden="true"></i>' + esc(t("fd.gcal")) + "</a></div></div></li>";
       }).join("");

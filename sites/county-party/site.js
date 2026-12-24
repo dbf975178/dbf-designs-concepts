@@ -133,7 +133,7 @@
     }
     upBox.innerHTML = list.slice(0, 4).map(function (e) {
       var s = evStart(e);
-      return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + ", " + e.place) + '</span></div><a class="btn btn-primary btn-sm" href="calendar/?event=' + e.id + '">' + esc(t("js.rsvp")) + "</a></div>";
+      return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc((fmtDate(s, { weekday: "short" }) + ", " + fmtDate(s, { month: "short" })).replace(/\./g, "").toUpperCase()) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + ", " + e.place) + '</span></div><a class="btn btn-primary btn-sm" href="calendar/?event=' + e.id + '">' + esc(t("js.rsvp")) + "</a></div>";
     }).join("");
   }
   if (upBox) { renderHome(); renderers.push(renderHome); }
@@ -227,9 +227,9 @@
     var st = { y: 2026, m: 11, view: "month", f: "all" };
     var evId = new URLSearchParams(location.search).get("event");
     var first = D.events.filter(function (e) { return e.id === evId; })[0];
-    var td = today(), hasMonth = function (y, m) { return D.events.some(function (e) { return e.date.slice(0, 7) === y + "-" + pad(m); }); };
+    var td = today();
     if (first) { st.y = +first.date.slice(0, 4); st.m = +first.date.slice(5, 7); }
-    else if (hasMonth(td.getFullYear(), td.getMonth() + 1)) { st.y = td.getFullYear(); st.m = td.getMonth() + 1; }
+    else { var iso = td.getFullYear() + "-" + pad(td.getMonth() + 1) + "-" + pad(td.getDate()), up = D.events.map(function (e) { return e.date; }).filter(function (d) { return d >= iso; }).sort()[0]; if (up) { st.y = +up.slice(0, 4); st.m = +up.slice(5, 7); } }
     var narrow = window.matchMedia("(max-width:760px)");
     var monthEvents = function () { return D.events.filter(function (e) { return e.date.slice(0, 7) === st.y + "-" + pad(st.m) && (st.f === "all" || e.cat === st.f); }); };
     function render() {

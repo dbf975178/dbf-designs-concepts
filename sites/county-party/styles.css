@@ -89,7 +89,7 @@ p{max-width:62ch}
   .tools-r{margin-left:auto}
   .logo small{display:none}
 }
-@media (max-width:520px){.logo b{font-size:1rem}.tools-r .btn-sm{display:none}.logo svg{width:38px;height:38px}.seg button{min-width:44px}}
+@media (max-width:520px){.logo b{font-size:1rem}.logo svg{width:38px;height:38px}.seg button{min-width:44px}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:2px solid transparent;border-radius:var(--r);font-weight:800;font-size:1rem;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s}
@@ -375,6 +375,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
 
 /* Get involved */
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
 .poster{border-radius:var(--r);background:var(--band);color:var(--band-ink);padding:clamp(24px,4vw,44px);min-height:360px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .poster::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px)}
 .poster::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:40px solid var(--brand);opacity:.5}
@@ -528,3 +529,4 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .site-footer .foot-soc{display:flex;gap:10px;margin-top:16px;padding:0;list-style:none}
 .site-footer .foot-soc a{justify-content:center;width:46px;height:46px;border:1.5px solid var(--band-mute);border-radius:var(--r-sm);font-size:1.4rem}
 .site-footer .foot-soc a:hover{text-decoration:none;background:var(--band-ink);border-color:var(--band-ink);color:var(--band)}
+@media (max-width:520px){.hbar{gap:10px}.logo{min-width:0;flex:0 1 auto}.logo span{min-width:0}.logo b{white-space:normal;line-height:1.1;display:block}.tools-r{gap:6px}}
