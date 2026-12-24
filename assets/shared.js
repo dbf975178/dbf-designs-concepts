@@ -11,7 +11,8 @@
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var siteKey = "dbf:" + location.pathname.split("/").filter(Boolean).slice(-2, -1).join("");
+  /* A site can set window.DBF_SITE so the home page and inner pages share one storage key. */
+  var siteKey = "dbf:" + (window.DBF_SITE || location.pathname.split("/").filter(Boolean).slice(-2, -1).join(""));
   root.classList.add("js");
   if (reduce) root.classList.add("reduce-motion");
 
@@ -66,7 +67,17 @@
         root.classList.toggle("nav-open", open);
       };
       btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
-      doc.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+      /* While the menu is open, Tab cycles through the menu button and the menu, and Escape hands focus back to the button. */
+      var seen = function (el) { return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden"; };
+      doc.addEventListener("keydown", function (e) {
+        if (btn.getAttribute("aria-expanded") !== "true" || !seen(btn)) return;
+        if (e.key === "Escape") { set(false); btn.focus(); return; }
+        if (e.key !== "Tab") return;
+        var items = [btn].concat($$("a[href],button:not([disabled]),input:not([disabled]),select:not([disabled])", nav).filter(seen));
+        var i = items.indexOf(doc.activeElement);
+        var next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+        e.preventDefault(); items[next].focus();
+      });
       $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
     });
     var header = $("[data-header]");
@@ -158,7 +169,8 @@
       });
       var c = $("[data-custom-amount]", g);
       if (c) c.addEventListener("input", function () {
-        var v = parseInt(c.value.replace(/[^0-9]/g, ""), 10) || 0; amount = v;
+        /* Whole dollars. "12.50" is $12, never $1,250; a minus sign or letters are not an amount. */
+        var raw = c.value.replace(/[$,\s]/g, ""), v = /^\d+(\.\d*)?$/.test(raw) ? Math.floor(parseFloat(raw)) : 0; amount = v;
         $$("[data-amount]", g).forEach(function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("is-on"); });
         paint();
       });
