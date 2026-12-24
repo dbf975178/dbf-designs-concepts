@@ -16,7 +16,7 @@
   var mk = function (y, m, d, hh, mm) { return new Date(y, m - 1, d, hh || 0, mm || 0); };
   var parseISO = function (s) { var p = s.split(/[-T:]/).map(Number); return mk(p[0], p[1], p[2], p[3] || 0, p[4] || 0); };
   var fmtDate = function (d, o) { return d.toLocaleDateString(loc(), o); };
-  var fmtTime = function (d) { return d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit" }).replace(/([ap])\.\s?m\./g, "$1.\u00a0m."); };
+  var fmtTime = function (d) { return d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit" }).replace(/([ap])\.\s?m\./g, "$1.\u00a0m.").replace(/(\d)\s(?=[APap])/g, "$1\u00a0"); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var el = function (tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };

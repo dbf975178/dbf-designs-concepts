@@ -609,3 +609,5 @@ html:has(.nav.is-open) .site-header{--hh:64px;position:fixed;left:0;right:0;top:
 html:has(.nav.is-open) .site-header .nav{top:64px}
 html:has(.nav.is-open) .site-header+main{margin-top:var(--hh)}
 html:has(.nav.is-open) .site-header.is-stuck+main{margin-top:64px}
+.cal-day.out{opacity:.8}
+.cal-legend>span:last-child i{box-shadow:inset 0 0 0 1.5px var(--mute)}
