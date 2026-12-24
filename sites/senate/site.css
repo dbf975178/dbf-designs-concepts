@@ -853,3 +853,7 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-underline
 .lg-d a{min-width:40px}
 h1,h2,h3{text-wrap:balance}
 @media(max-width:860px){.tour-art{width:360px;right:-190px;bottom:-230px}}
+/* Issue jump links line up with the page column; two-line announcement sits centered on phones */
+.subnav ul{max-width:calc(var(--max) + 2*var(--gut))}
+.subnav li:first-child a{margin-left:-14px}
+@media(max-width:600px){.nbar-in{padding-top:12px}}
