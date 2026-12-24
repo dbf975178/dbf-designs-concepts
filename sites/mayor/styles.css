@@ -536,9 +536,6 @@ svg.logo__mark{display:block;width:46px;height:46px;background:none;border-radiu
 .foot .tcpa{color:#D9D9EA}
 .foot__links{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot__links a{display:inline-flex;align-items:center;min-height:44px}
-.integ{display:grid;gap:6px;padding-block:24px;border-bottom:1px solid rgba(255,244,220,.25);max-width:62rem}
-.integ b{font-size:1.05rem;color:var(--butter)}
-.integ p{font-size:.9375rem;color:#D9D9EA;line-height:1.5}
 .foot__nav ul{gap:0 8px}
 
 /* pop-up */
@@ -792,3 +789,4 @@ button.vposter:active{transform:scale(.98)}
 .foot .foot-soc{display:flex;gap:10px;margin-top:22px;padding:0;list-style:none}
 .foot .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid rgba(255,244,220,.45);border-radius:50%;color:var(--cream);font-size:1.45rem;text-decoration:none}
 .foot .foot-soc a:hover{background:var(--butter);border-color:var(--butter);color:var(--foot-bg)}
+a.link-arrow{text-decoration:none}a.link-arrow>span{text-decoration:underline}
