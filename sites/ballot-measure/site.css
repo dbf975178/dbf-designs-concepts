@@ -826,3 +826,7 @@ html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
 #main .news-list>.news-row .btn{align-self:flex-end}
 #main .news-list>.news-row:nth-child(3n+1) .btn{color:#141416;border-color:#141416}
 #main .news-list>.news-row:nth-child(3n+2) .btn{color:#FAF6E8;border-color:#FAF6E8}
+
+/* Inner-page pass: focus ring that shows on the yellow and black news cards */
+#main .news-list>.news-row:nth-child(3n+1){--focus:#141416}
+#main .news-list>.news-row:nth-child(3n+2){--focus:#FFD21F}
