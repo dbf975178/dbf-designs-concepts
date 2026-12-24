@@ -95,7 +95,7 @@ ul,ol{padding:0;list-style:none}
   :root{--hdr:68px}
   .burger{display:grid}
   .lang--desk{display:none}
-  .nav{position:fixed;left:0;right:0;top:var(--hdr);max-height:calc(100dvh - var(--hdr));overflow:auto;background:var(--hdr-bg);padding:8px clamp(16px,4vw,52px) 28px;opacity:0;transform:translateY(-14px);visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s;border-top:1px solid rgba(255,244,220,.25)}
+  .nav{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - var(--hdr));overflow:auto;background:var(--hdr-bg);padding:8px clamp(16px,4vw,52px) 28px;opacity:0;transform:translateY(-14px);visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s;border-top:1px solid rgba(255,244,220,.25)}
   .nav.is-open{opacity:1;transform:none;visibility:visible;transition-delay:0s}
   .nav ul{flex-direction:column;gap:0}
   .nav a{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;min-height:60px;border-radius:var(--r-sm);padding:0 12px}
