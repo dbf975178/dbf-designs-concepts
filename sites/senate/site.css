@@ -817,3 +817,6 @@ html:not(.nbar-off){--bar-h:44px}
 @media(min-width:900px){.big-fact{grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:40px}}
 @media(min-width:1001px){.ftr-top:not(:has(.ftr-nl)){grid-template-columns:1.4fr 1fr 1fr}}
 a.link{text-decoration:none}a.link>span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+/* Second review fixes */
+@media(max-width:900px){.don .embed{order:-1}}
+@media(max-width:700px){.gc1{grid-row:span 2;height:auto}}
