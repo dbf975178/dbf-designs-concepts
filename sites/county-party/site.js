@@ -232,7 +232,7 @@
       label.textContent = fmtDate(d1, { month: "long", year: "numeric" });
       var evs = monthEvents(); empty.hidden = evs.length > 0;
       var dows = ""; for (var i = 0; i < 7; i++) dows += '<div class="cal-dow">' + esc(fmtDate(mk(2021, 1, 3 + i), { weekday: "short" })) + "</div>";
-      var lead = d1.getDay(), dim = new Date(st.y, st.m, 0).getDate(), html = dows, cellsN = Math.ceil((lead + dim) / 7) * 7;
+      var lead = d1.getDay(), dim = new Date(st.y, st.m, 0).getDate(), html = dows, cellsN = home ? Math.ceil((lead + dim) / 7) * 7 : 42; /* calendar page: always six weeks, so the page never changes height */
       for (var k = 0; k < cellsN; k++) {
         var dn = k - lead + 1, inM = dn >= 1 && dn <= dim;
         var dd = mk(st.y, st.m, dn), iso = dd.getFullYear() + "-" + pad(dd.getMonth() + 1) + "-" + pad(dd.getDate());

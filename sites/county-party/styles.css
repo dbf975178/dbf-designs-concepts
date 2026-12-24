@@ -339,6 +339,9 @@ dialog[open]{animation:dlg .5s var(--ease)}
 .cal-nav{display:flex;align-items:center;gap:8px}
 .cal-nav h2{font-size:clamp(1.4rem,2.6vw,2rem);min-width:9ch;text-align:center;margin:0 6px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--navy);border-left:1px solid var(--rule);background:var(--surface)}
+body:not(.home) #cal-month{min-height:739px}
+@media (max-width:760px){body:not(.home) #cal-month{min-height:408px}}
+.cal-nav h2{min-height:1.1em}
 .cal-dow{padding:10px 8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:var(--tint);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center}
 .cal-day{min-height:116px;padding:6px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;min-width:0}
 .cal-day.out{background:var(--bg);opacity:.55}
@@ -604,3 +607,5 @@ html:has(.notice:not([hidden])) .home .hero{min-height:0}
 html:has(.nav.is-open) .notice{visibility:hidden}
 html:has(.nav.is-open) .site-header{--hh:64px;position:fixed;left:0;right:0;top:0}
 html:has(.nav.is-open) .site-header .nav{top:64px}
+html:has(.nav.is-open) .site-header+main{margin-top:var(--hh)}
+html:has(.nav.is-open) .site-header.is-stuck+main{margin-top:64px}
