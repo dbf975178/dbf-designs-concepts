@@ -843,6 +843,7 @@ window.I18N={
         lb.setAttribute("data-i18n", full ? kFull : kSpots); lb.textContent = t(full ? kFull : kSpots);
         bl.setAttribute("data-i18n", full ? kFull : kSign); bl.textContent = t(full ? kFull : kSign);
         btn.disabled = full;
+        nb.parentNode.hidden = full;
       };
       sh._paint = function (d) { n = Math.max(0, n + d); sh.setAttribute("data-spots", n); paint(); };
     });

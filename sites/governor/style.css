@@ -344,7 +344,7 @@ h4{font:700 18px/1.25 var(--sans)}
 .faq details[open] summary i{transform:rotate(45deg)}
 .faq details p{padding-bottom:22px;max-width:34em}
 @media (max-width:820px){.faq-grid{grid-template-columns:1fr}}
-.cta-band .cta-in{max-width:760px}
+
 .cta-band h2{max-width:12em}
 
 /* yard sign page */
@@ -880,3 +880,9 @@ fieldset.field{padding:0;border:0}
 @media(max-width:420px){html[lang="es"] .phead-copy h1{font-size:36px}}
 h1,h2,h3{text-wrap:balance}
 .tt-h{opacity:1}
+/* A full shift says so once, on its button */
+.spots[hidden]{visibility:hidden}
+@media(max-width:820px){.shift .spots[hidden]{display:none}}
+.pull{text-wrap:balance}
+@media(max-width:820px){.gal .gi:last-child{grid-column:1/-1;aspect-ratio:2/1}}
+@media(max-width:900px){.wages-grid{gap:52px}}
