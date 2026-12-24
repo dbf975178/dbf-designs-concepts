@@ -964,3 +964,6 @@ html:has(.nav.is-open) .site-header{position:fixed;left:0;right:0;top:0;backgrou
 html:has(.nav.is-open) .site-header .hdr{height:64px}
 @media (max-width:1240px){html:has(.nav.is-open) .site-header+main{margin-top:73px}html:has(.nav.is-open) .site-header.is-stuck+main{margin-top:65px}}
 .nav.is-open a{font-size:1.625rem}
+.foot-base{align-items:center}
+@media(max-width:600px){.foot-base>span{flex-basis:100%}}
+.notice-x{top:6px}
