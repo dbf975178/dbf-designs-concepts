@@ -790,3 +790,15 @@ button.vposter:active{transform:scale(.98)}
 .foot .foot-soc a{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid rgba(255,244,220,.45);border-radius:50%;color:var(--cream);font-size:1.45rem;text-decoration:none}
 .foot .foot-soc a:hover{background:var(--butter);border-color:var(--butter);color:var(--foot-bg)}
 a.link-arrow{text-decoration:none}a.link-arrow>span{text-decoration:underline}
+/* Second review fixes */
+@media(max-width:600px){.pagehead__shape{display:none}}
+@media(max-width:479px){
+  html[lang="es"] .logo__sub{display:none}
+  html[lang="es"] .pcard--3 b{font-size:1.35rem;max-width:7.2em}
+}
+[data-theme="dark"] .wall__logo path[fill="#14142B"]{fill:#FFD23F}
+[data-theme="dark"] .wall__logo path[fill="#14142B"]+text{fill:#14142B}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .wall__logo path[fill="#14142B"]{fill:#FFD23F}
+  :root:not([data-theme="light"]) .wall__logo path[fill="#14142B"]+text{fill:#14142B}
+}
