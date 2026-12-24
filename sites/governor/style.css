@@ -317,6 +317,10 @@ h4{font:700 18px/1.25 var(--sans)}
 .side .print{margin-top:22px}
 .cols2{columns:2;column-gap:44px;column-rule:2px solid var(--line)}
 .cols2>*{break-inside:avoid;margin-bottom:22px}
+@media (min-width:901px){.wages-grid{align-items:stretch}.wages-main{display:flex;flex-direction:column}
+.wages-main .cols2{flex:1;display:grid;grid-auto-rows:1fr;columns:auto;border-bottom:2px solid var(--line)}
+.wages-main .cols2>*{margin:0;padding:18px 0;border-top:2px solid var(--line);display:flex;flex-direction:column;justify-content:center}}
+@media (min-width:1200px){.wages-main .cols2>*{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;align-content:center}.wages-main .cols2 h4{margin:0;font-size:19px}.wages-main .cols2 p{margin:0;font-size:19px}}
 @media (max-width:900px){.wages-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.cols2{columns:1}}
 .ledger-list{display:grid;grid-template-columns:1fr 1fr;border-top:var(--bw) solid var(--line)}

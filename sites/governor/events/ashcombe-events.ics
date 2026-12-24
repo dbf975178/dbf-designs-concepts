@@ -94,4 +94,14 @@ LOCATION:Cedar Ford Library lawn\, Cedar Ford
 DESCRIPTION:Example event from the Ashcombe for Governor con
  cept site. Details are placeholders.
 END:VEVENT
+BEGIN:VEVENT
+UID:event-10@ashcombeforgovernor.example
+DTSTAMP:20261116T120000Z
+DTSTART:20270501T110000
+DTEND:20270501T130000
+SUMMARY:Delta Islands Ferry Town Hall
+LOCATION:Marsh Landing Community Hall\, Marsh Landing
+DESCRIPTION:Example event from the Ashcombe for Governor con
+ cept site. Details are placeholders.
+END:VEVENT
 END:VCALENDAR
