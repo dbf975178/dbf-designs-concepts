@@ -142,7 +142,8 @@
       var amount = 0, freq = "once";
       var paint = function () {
         out.forEach(function (o) { o.textContent = amount > 0 ? "$" + amount.toLocaleString("en-US") : "$0"; });
-        fout.forEach(function (o) { o.textContent = freq === "monthly" ? "per month" : "one time"; });
+        var es = root.getAttribute("lang") === "es";
+        fout.forEach(function (o) { o.textContent = freq === "monthly" ? (es ? "al mes" : "per month") : (es ? "una sola vez" : "one time"); });
         var hid = $("[name=amount]", scope); if (hid) hid.value = amount;
         var hf = $("[name=frequency]", scope); if (hf) hf.value = freq;
       };
@@ -171,6 +172,7 @@
       });
       var pre = $("[data-amount].is-default", g) || $("[data-amount]", g);
       if (pre) pre.click(); else paint();
+      new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
     });
   }
 
