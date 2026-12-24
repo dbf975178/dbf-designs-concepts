@@ -892,3 +892,6 @@ fieldset.field{padding:0;border:0}
 .news-list>.news:first-child details p{font-size:1.2rem;padding:0}
 @media (max-width:860px){.news-list{grid-template-columns:minmax(0,1fr)}
 .news-list>.news:first-child{grid-row:auto;margin-bottom:28px}}
+
+/* Spanish page titles run longer: keep the longest word inside a 390px screen */
+@media(max-width:420px){html[lang="es"] .phead-copy h1{font-size:36px}}

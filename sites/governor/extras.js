@@ -353,7 +353,7 @@ window.I18N.es=Object.assign(window.I18N.es,{
 "x111": "Una nueva unidad estatal investigaría salarios impagos y cobraría el doble a quienes reincidan, con un costo de $14.2 millones al año.",
 "x112": "30 nov 2026",
 "x113": "Mitin Bajar Costos en Port Alder",
-"x114": "Wren hablará en el Muelle 9 el sábado 16 de ene. a las 11:00 a. m. El mitin es gratuito y abierto a todos.",
+"x114": "Wren hablará en el Muelle 9 el sábado 16 de ene. a las 11:00 a. m. El mitin es gratuito y abierto a todos.",
 "x115": "19 nov 2026",
 "x116": "La campaña abre oficinas en cuatro regiones",
 "x117": "Las oficinas abren en la Costa del Puerto, Mill Valley, Ridgeline y los Condados del Río. Cada una organiza turnos de voluntarios los fines de semana.",
