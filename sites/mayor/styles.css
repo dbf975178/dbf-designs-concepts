@@ -836,3 +836,4 @@ a.link-arrow{text-decoration:none}a.link-arrow>span{text-decoration:underline}
 .tpanel:focus-visible,.spanel:focus-visible{outline:3px solid var(--focus);outline-offset:6px}
 .teaser__cap{min-width:0;white-space:nowrap}
 .teaser__cap .muted{min-width:0;overflow:hidden;text-overflow:ellipsis}
+h1,h2,h3{text-wrap:balance}

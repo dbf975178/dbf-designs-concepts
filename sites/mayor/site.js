@@ -133,7 +133,7 @@ window.MAYOR_DATA={"events": [{"id": 1, "cat": "canvass", "date": "20270116", "s
         '<div class="hood__btns"><button class="btn btn--primary btn--sm" type="button" data-rsvp="' + e.id + '">' + ti("btn.rsvp") + '</button><button class="btn btn--ghost btn--sm" type="button" data-ics="ev:' + e.id + '"><i class="ph ph-calendar-plus" aria-hidden="true"></i>' + ti("btn.cal") + "</button></div>" +
         ti("hood.h.cap", "h3", "sub") + '<div class="captain"><span class="captain__av" style="--c:' + h.c + '" aria-hidden="true">' + esc(h.init) + "</span><div><b>" + esc(h.cap) + "</b>" + ti("hood.cap.role", "span", "muted small") + "</div></div>" +
         ti("hood." + slug + ".bio", "p", "small") +
-        '<div class="hood__btns"><a class="btn btn--primary btn--sm" href="sms:' + h.tel.replace(/\D/g, "") + '"><i class="ph ph-chat-text" aria-hidden="true"></i>' + ti("btn.text") + " " + esc(h.cap.split(" ")[0]) + "</a>" +
+        '<div class="hood__btns"><a class="btn btn--primary btn--sm" href="sms:' + h.tel.replace(/\D/g, "") + '"><i class="ph ph-chat-text" aria-hidden="true"></i><span>' + ti("btn.text") + " " + esc(h.cap.split(" ")[0]) + "</span></a>" +
         '<button class="btn btn--ghost btn--sm" type="button" data-copy="' + esc(h.tel) + '"><i class="ph ph-copy" aria-hidden="true"></i>' + esc(h.tel) + "</button></div>" +
         "</div></div>";
       if (status) status.textContent = T("hood.showing") + " " + h.name;
