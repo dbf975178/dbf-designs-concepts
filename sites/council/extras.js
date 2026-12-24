@@ -34,7 +34,7 @@
     var nums = { d: $("[data-cd=d]", cd), h: $("[data-cd=h]", cd), m: $("[data-cd=m]", cd) };
     var paintCd = function () {
       var ms = target - Date.now();
-      if (ms <= 0) { $(".cd-nums", cd).hidden = true; $("[data-cd-done]", cd).hidden = false; return; }
+      if (ms <= 0) return;
       nums.d.textContent = Math.floor(ms / 864e5);
       nums.h.textContent = Math.floor(ms % 864e5 / 36e5);
       nums.m.textContent = Math.floor(ms % 36e5 / 6e4);
@@ -134,3 +134,6 @@
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Maya Linden on Facebook", "soc.instagram": "Maya Linden on Instagram", "soc.bluesky": "Maya Linden on Bluesky"});Object.assign(d.es,{"soc.facebook": "Maya Linden en Facebook", "soc.instagram": "Maya Linden en Instagram", "soc.bluesky": "Maya Linden en Bluesky"});})();
+
+/* Countdown: singular labels and ended states. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"x.cd.days.one": "day", "x.cd.hours.one": "hour", "x.cd.mins.one": "minute", "cd.day": "Election Day is here.", "cd.after": "Thank you for voting."});Object.assign(d.es,{"x.cd.days.one": "día", "x.cd.hours.one": "hora", "x.cd.mins.one": "minuto", "cd.day": "Llegó el Día de las Elecciones.", "cd.after": "Gracias por votar."});})();

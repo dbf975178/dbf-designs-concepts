@@ -400,15 +400,6 @@
     });
   }
 
-  /* Countdown to the example election date */
-  function initCountdown() {
-    $$("[data-countdown]").forEach(function (c) {
-      var target = new Date(c.getAttribute("data-countdown")), out = $("[data-cd-days]", c);
-      if (!out || isNaN(target)) return;
-      out.textContent = String(Math.max(0, Math.ceil((target - new Date()) / 864e5)));
-    });
-  }
-
   /* Pledge counter */
   function initPledge() {
     var pl = $("[data-pledge]"); if (!pl) return;
@@ -471,7 +462,7 @@
     }, true);
   }
 
-  initNotice(); initCountdown(); initPledge(); initLightbox(); initWebcal(); initCopy();
+  initNotice(); initPledge(); initLightbox(); initWebcal(); initCopy();
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Prairie State Democratic Party on Facebook", "soc.instagram": "Prairie State Democratic Party on Instagram", "soc.youtube": "Prairie State Democratic Party on YouTube"});Object.assign(d.es,{"soc.facebook": "Partido Demócrata de Prairie State en Facebook", "soc.instagram": "Partido Demócrata de Prairie State en Instagram", "soc.youtube": "Partido Demócrata de Prairie State en YouTube"});})();
@@ -483,3 +474,6 @@
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"h.05e629": "A community college dean and Army Reserve veteran who built the state's largest apprenticeship partnership.", "h.fd9064": "Protect veterans' access to local care"});Object.assign(d.es,{"h.05e629": "Decano de un colegio comunitario y veterano de la Reserva del Ejército, creó la mayor alianza de programas de aprendices del estado.", "h.fd9064": "Proteger el acceso de los veteranos a la atención médica local"});})();
 /* Calendar menu */
 (function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();
+
+/* Countdown: singular labels and ended states. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"home.cd.unit.one": "day until Election Day", "cd.day": "Election Day is here.", "cd.after": "Thank you for voting."});Object.assign(d.es,{"home.cd.unit.one": "día para el Día de las Elecciones", "cd.day": "Llegó el Día de las Elecciones.", "cd.after": "Gracias por votar."});})();

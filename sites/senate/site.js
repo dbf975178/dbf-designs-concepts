@@ -307,3 +307,6 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Jonah Ellery on Facebook", "soc.instagram": "Jonah Ellery on Instagram", "soc.youtube": "Jonah Ellery on YouTube"});Object.assign(d.es,{"soc.facebook": "Jonah Ellery en Facebook", "soc.instagram": "Jonah Ellery en Instagram", "soc.youtube": "Jonah Ellery en YouTube"});})();
 /* Calendar menu */
 (function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();
+
+/* Countdown: singular labels and ended states. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"cd_d.one": "Day", "cd_h.one": "Hour", "cd_m.one": "Minute", "cd_s.one": "Second", "cd.day": "The special election is today.", "cd.after": "Thank you for voting."});Object.assign(d.es,{"cd_d.one": "Día", "cd_h.one": "Hora", "cd_m.one": "Minuto", "cd_s.one": "Segundo", "cd.day": "La elección especial es hoy.", "cd.after": "Gracias por votar."});})();

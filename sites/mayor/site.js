@@ -324,3 +324,6 @@ window.MAYOR_DATA={"events": [{"id": 1, "cat": "canvass", "date": "20270116", "s
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Riley for Mayor on Facebook", "soc.instagram": "Riley for Mayor on Instagram", "soc.bluesky": "Riley for Mayor on Bluesky"});Object.assign(d.es,{"soc.facebook": "Riley para la Alcaldía en Facebook", "soc.instagram": "Riley para la Alcaldía en Instagram", "soc.bluesky": "Riley para la Alcaldía en Bluesky"});})();
+
+/* Countdown: singular labels and ended states. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"cd.days.one": "day", "cd.hrs.one": "hour", "cd.min.one": "minute", "cd.day": "Early voting starts today.", "cd.after": "Thank you for voting.", "cd.open": "Early voting is open."});Object.assign(d.es,{"cd.days.one": "día", "cd.hrs.one": "hora", "cd.min.one": "minuto", "cd.day": "La votación anticipada comienza hoy.", "cd.after": "Gracias por votar.", "cd.open": "La votación anticipada está abierta."});})();

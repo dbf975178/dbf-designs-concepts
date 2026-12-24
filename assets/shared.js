@@ -376,6 +376,40 @@
     });
   }
 
+  /* Countdowns. The site script ticks the numbers; this handles singular labels and what shows on and after the date.
+     [data-countdown] (optional data-cd-until="YYYY-MM-DD" for a window that stays open). In the same section:
+     [data-cd-hide] is hidden once the date arrives, [data-cd-msg data-day data-after data-open] shows the message. */
+  function initCountdownState() {
+    var tr = function (k) {
+      var d = window.I18N || {}, l = root.getAttribute("lang") === "es" ? "es" : "en";
+      return (d[l] && d[l][k] != null) ? d[l][k] : (d.en || {})[k];
+    };
+    var setKey = function (el, k) {
+      el.setAttribute("data-i18n", k);
+      var v = tr(k); if (v != null && el.textContent !== v) el.textContent = v;
+    };
+    var day = function (s) { var p = s.slice(0, 10).split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
+    $$("[data-countdown]").forEach(function (el) {
+      var scope = el.closest("section") || doc;
+      var paint = function () {
+        var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var left = Math.round((day(el.getAttribute("data-countdown")) - today) / 864e5);
+        if (left > 0) { $$("[data-cd-days]", el).forEach(function (n) { n.textContent = left; }); return; }
+        var until = el.getAttribute("data-cd-until");
+        var phase = left === 0 ? "day" : until && today <= day(until) ? "open" : "after";
+        $$("[data-cd-hide]", scope).forEach(function (x) { x.hidden = true; });
+        $$("[data-cd-msg]", scope).forEach(function (m) { setKey(m, m.getAttribute("data-" + phase)); m.hidden = false; });
+      };
+      paint(); setInterval(paint, 60000);
+      $$("[data-cd]", el).forEach(function (num) {
+        var label = $("[data-i18n]", num.parentElement); if (!label) return;
+        var base = label.getAttribute("data-i18n");
+        var count = function () { setKey(label, parseInt(num.textContent, 10) === 1 ? base + ".one" : base); };
+        count(); new MutationObserver(count).observe(num, { childList: true });
+      });
+    });
+  }
+
   /* Email pop-up on the home page (<dialog data-scroll-popup>). No timer: it opens when the visitor scrolls past 60% of the page,
      at most once per browser session, and never again after it was closed or a signup was completed on any page. */
   function initScrollPopup() {
@@ -411,6 +445,6 @@
     io.observe(mark);
   }
 
-  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); initScrollPopup(); }
+  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); initCountdownState(); initScrollPopup(); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();

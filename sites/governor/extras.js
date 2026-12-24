@@ -612,3 +612,6 @@ Object.assign(window.I18N.en,{"sh1": "Share", "sh2": "Copy link", "sh3": "Share 
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Ashcombe for Governor on Facebook", "soc.instagram": "Ashcombe for Governor on Instagram", "soc.bluesky": "Ashcombe for Governor on Bluesky"});Object.assign(d.es,{"soc.facebook": "Ashcombe para la gobernación en Facebook", "soc.instagram": "Ashcombe para la gobernación en Instagram", "soc.bluesky": "Ashcombe para la gobernación en Bluesky"});})();
 /* Calendar menu */
 (function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();
+
+/* Countdown: singular labels and ended states. */
+(function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"x17.one": "day", "x18.one": "hour", "x19.one": "minute", "cd.day": "Election Day is here.", "cd.after": "Thank you for voting."});Object.assign(d.es,{"x17.one": "día", "x18.one": "hora", "x19.one": "minuto", "cd.day": "Llegó el Día de las Elecciones.", "cd.after": "Gracias por votar."});})();
