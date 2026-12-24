@@ -539,6 +539,12 @@ html.notice-off .notice{display:none}
   .hero .tm-hint{display:none}
 }
 
+/* Hero map: hold its space before the script draws it, so the heading and the sections below do not jump */
+.hero [data-tilemap]:not(.tm)::before{content:"";display:block;padding-top:83.2%}
+.hero [data-tilemap]:not(.tm){padding-bottom:68px}
+@media (min-width:720px){.hero [data-tilemap]:not(.tm){padding-bottom:260px}}
+@media (max-width:719px){.hero .tm:not(.has-sel) .tm-card{display:block;visibility:hidden;min-height:300px}}
+
 /* Footer is always the reversed (dark) lockup */
 .foot{--bg:#17143A;--bg2:#201C4A;--surface:#2A255C;--surface2:#38326F;--ink:#EFEDF8;--mute:#B7B3D3;--line:rgba(183,179,211,.24);--line-strong:rgba(183,179,211,.5);--brand:#8F88E0;--on-brand:#100D2C;--brand-hover:#A9A3EC;--accent-text:#EF6F87;--focus:#EF6F87;--err:#FF9E92;--ok:#7FD6A4;--shadow:none;background:#17143A;color:var(--ink);border-top:0}
 .foot a{color:inherit}
