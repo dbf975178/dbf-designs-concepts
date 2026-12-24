@@ -89,7 +89,7 @@ h3{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.015em;line-
   .hdr-in{gap:10px}
   .burger{display:grid;margin-left:auto}
   .hdr .tools .lang,.hdr .tools .theme-btn{display:none}
-  .nav{position:fixed;top:var(--hh);left:0;right:0;height:calc(100dvh - var(--hh));background:var(--navy);padding:24px var(--gut);margin:0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease),visibility .3s;overflow:auto}
+  .nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - var(--hh));background:var(--navy);padding:24px var(--gut);margin:0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease),visibility .3s;overflow:auto}
   .nav.is-open{opacity:1;visibility:visible;transform:none}
   .nav ul{flex-direction:column;gap:0}
   .nav a{font:700 30px var(--fd);min-height:64px;border-bottom:1px solid rgba(156,194,255,.2);letter-spacing:-.02em}
