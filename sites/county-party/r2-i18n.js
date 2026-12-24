@@ -29,7 +29,7 @@
 "org.harlow-mill": "Harlow Mill Neighbors Association",
 "org.educators": "Cedar County Educators Union",
 "org.nurses": "Cedar Valley Nurses Alliance",
-"org.tenants": "Harlow Mill Tenants Union",
+"org.tenants": "Tanner's Ford Tenants Union",
 "org.fire-auxiliary": "Millstone Volunteer Fire Auxiliary",
 "org.trades": "Union Hall Building Trades",
 "org.merchants": "Old Town Merchants Network",
