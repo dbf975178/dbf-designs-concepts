@@ -851,3 +851,5 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-underline
 .meta>span:has(>.ph-map-pin)>i{margin-right:7px;vertical-align:-1px}
 .hdr .logo{min-height:44px}
 .lg-d a{min-width:40px}
+h1,h2,h3{text-wrap:balance}
+@media(max-width:860px){.tour-art{width:360px;right:-190px;bottom:-230px}}
