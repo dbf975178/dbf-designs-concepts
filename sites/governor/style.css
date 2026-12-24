@@ -878,3 +878,5 @@ fieldset.field{padding:0;border:0}
 
 /* Spanish page titles run longer: keep the longest word inside a 390px screen */
 @media(max-width:420px){html[lang="es"] .phead-copy h1{font-size:36px}}
+h1,h2,h3{text-wrap:balance}
+.tt-h{opacity:1}
