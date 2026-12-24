@@ -40,7 +40,7 @@
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DBF Design//Cedar County Democrats concept//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
       "UID:" + id + "@cedar-county-concept.example", "DTSTAMP:" + n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + "T" + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + "00Z",
       "DTSTART:" + icsStamp(start), "DTEND:" + icsStamp(end), "SUMMARY:" + icsEsc(title), "LOCATION:" + icsEsc(place), "DESCRIPTION:" + icsEsc(desc), "END:VEVENT", "END:VCALENDAR"];
-    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var blob = new Blob([lines.map(function (l) { return l.replace(/(.{60})(?=.)/g, "$1\r\n "); }).join("\r\n")], { type: "text/calendar;charset=utf-8" });
     var a = doc.createElement("a"); a.href = URL.createObjectURL(blob); a.download = id + ".ics";
     doc.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
@@ -310,7 +310,7 @@
   /* DONATE / JOIN FLOWS */
   $$("[data-donate]").forEach(function (fl) {
     var form = $("[data-flow-form]", fl), steps = $$("[data-step]", fl), prog = $$(".prog li", fl), done = $("[data-flow-success]", fl), cur = 1, member = fl.getAttribute("data-flow") === "member";
-    var go = function (n) { cur = n; steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; }); prog.forEach(function (p, i) { p.classList.toggle("on", i < n); }); if (n === 3) recap($("[data-recap]", fl)); var f = $("input:not([type=hidden]),button", steps[n - 1]); };
+    var go = function (n) { cur = n; steps.forEach(function (s) { s.hidden = +s.getAttribute("data-step") !== n; }); prog.forEach(function (p, i) { p.classList.toggle("on", i < n); }); if (n === 3) recap($("[data-recap]", fl)); var h = $("h2,h3", steps[n - 1]); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } };
     var err = function (n, m) { var e = $("[data-err=" + n + "]", fl); if (!e) return; e.textContent = m; e.hidden = !m; var f = form.elements[n]; if (f && f.setAttribute) f.setAttribute("aria-invalid", m ? "true" : "false"); };
     var freqText = function () { return member ? t("js.yearly") : (form.elements.frequency.value === "monthly" ? t("js.monthly") : t("js.once")); };
     var amt = function () { return "$" + (parseInt(form.elements.amount.value, 10) || 0).toLocaleString("en-US"); };
