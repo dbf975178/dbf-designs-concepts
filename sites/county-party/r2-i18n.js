@@ -259,7 +259,7 @@
 "fd.spots": "{n} spots left",
 "fd.full": "Waitlist only", "fd.wait": "Join waitlist",
 "fd.when": "{date}, {start} to {end}",
-"fd.rsvpfor": "RSVP for",
+"fd.rsvpfor": "RSVP for", "fd.waitfor": "Join the waitlist for", "fr.wok": "You are on the waitlist.",
 "pl.signers": "Pledge signers"
 },
 "es": {
@@ -521,7 +521,7 @@
 "fd.spots": "{n} lugares disponibles",
 "fd.full": "Solo lista de espera", "fd.wait": "Unirme a la lista de espera",
 "fd.when": "{date}, de {start} a {end}",
-"fd.rsvpfor": "Confirmar asistencia a",
+"fd.rsvpfor": "Confirmar asistencia a", "fd.waitfor": "Unirme a la lista de espera de", "fr.wok": "Estás en la lista de espera.",
 "pl.signers": "Firmantes del compromiso"
 }
 };var I=window.I18N=window.I18N||{en:{},es:{}};["en","es"].forEach(function(l){I[l]=I[l]||{};Object.keys(X[l]).forEach(function(k){I[l][k]=X[l][k]})});})();

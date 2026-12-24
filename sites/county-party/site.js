@@ -251,6 +251,7 @@
         return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e)) + ", " + e.place) + (window.CPSpots(e) ? "" : "<br>" + esc(t("fd.full"))) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t(window.CPSpots(e) ? "js.rsvp" : "fd.wait")) + "</button></div>";
       }).join("");
       cm.hidden = st.view !== "month"; list.hidden = st.view !== "list";
+      if (st.view === "list") empty.hidden = list.children.length > 0; /* the home list leaves out past events, so a month can be empty in list view only */
     }
     function openEvents(arr) {
       body.innerHTML = arr.map(function (e) {

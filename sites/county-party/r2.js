@@ -128,8 +128,11 @@
       if (i) { var e1 = byId(i.getAttribute("data-ics")); download(e1.id + ".ics", [e1]); return; }
       if (!r || !dlg) return;
       var e = byId(r.getAttribute("data-rsvp")), s = parseISO(e.date + "T" + e.start), en = parseISO(e.date + "T" + e.end);
-      $("[data-modal-title]", dlg).textContent = t("fd.rsvpfor") + " " + e.title[lang()];
-      $("[data-fr-when]", dlg).textContent = t("fd.when", { date: s.toLocaleDateString(loc(), { weekday: "long", month: "long", day: "numeric" }), start: fmtT(s), end: fmtT(en) }) + ". " + e.place;
+      var full = !spots(e);
+      $("[data-modal-title]", dlg).textContent = t(full ? "fd.waitfor" : "fd.rsvpfor") + " " + e.title[lang()];
+      /* full events: the button and the confirmation use the waitlist wording; the keys are swapped so a language change keeps it */
+      [["[type=submit] span", full ? "fd.wait" : "fr.btn"], ["[data-success] h3 span", full ? "fr.wok" : "fr.ok"]].forEach(function (p) { var n = $(p[0], dlg); if (n) { n.setAttribute("data-i18n", p[1]); n.textContent = t(p[1]); } });
+      $("[data-fr-when]", dlg).textContent = t("fd.when", { date: s.toLocaleDateString(loc(), { weekday: "long", month: "long", day: "numeric" }), start: fmtT(s), end: fmtT(en) }).replace(/\.$/, "") + ". " + e.place;
       var f = $("form", dlg); f.hidden = false; f.reset(); $("[data-success]", dlg).hidden = true;
       $$("[aria-invalid]", f).forEach(function (x) { x.removeAttribute("aria-invalid"); });
       $$("[data-error-for]", f).forEach(function (x) { x.hidden = true; });
