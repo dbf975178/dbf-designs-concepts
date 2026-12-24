@@ -2,7 +2,7 @@
 :root{
   color-scheme:dark;
   --bg:#0B1630;--bg2:#101F42;--surface:#14264F;--surface2:#1B3163;
-  --ink:#EDF1FA;--mute:#A8B6D3;--line:rgba(168,182,211,.24);--line-strong:rgba(168,182,211,.5);
+  --ink:#EDF1FA;--mute:#A8B6D3;--line:rgba(168,182,211,.24);--line-strong:rgba(168,182,211,.58);
   --brand:#3B78FF;--on-brand:#061230;--brand-hover:#5E92FF;
   --accent:#E8B84A;--on-accent:#1A1405;--accent-text:#E8B84A;--focus:#E8B84A;
   --card-bg:#F2EEE4;--card-ink:#0F1B33;--card-mute:#46536E;--card-btn:#1F4FD1;--card-btn-ink:#fff;
@@ -849,3 +849,8 @@ a.link:has(>i):has(>span){text-decoration:none}a.link:has(>i)>span{text-decorati
 .up-sec .press-item h3{font-size:clamp(1.7rem,2.4vw,2.2rem)}
 @media (max-width:760px){.up-sec div:has(>.press-item){grid-template-columns:minmax(0,1fr);background:none}
 .up-sec div:has(>.press-item)>.press-item:nth-child(2){border-top:1px solid var(--line-strong)}}
+
+/* Inner-page pass: 44px footer links, focus ring inside the clipped language switch */
+.foot li a{min-height:44px}
+.seg button:focus-visible{outline-offset:-3px}
+.seg button.is-on:focus-visible,.seg button[aria-pressed="true"]:focus-visible{outline-color:var(--bg)}
