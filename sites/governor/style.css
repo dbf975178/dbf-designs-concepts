@@ -1,17 +1,20 @@
 /* Ashcombe for Governor (concept). Print/poster identity: ink on newsprint, one hot red-orange. */
+/* Fallbacks sized to match the web fonts, so text does not rewrap when they arrive. */
+@font-face{font-family:'Slab Fallback';src:local('Georgia Bold'),local('Georgia');size-adjust:101.9%}
+@font-face{font-family:'Work Fallback';src:local('Arial');size-adjust:112.4%}
 :root{
   --bg:#F2EFE6;--fg:#161412;--muted:#5B554C;--accent:#C9341B;--on-accent:#FFF8EE;--panel:#E7E2D3;--field:#FBF9F3;
-  --inv-bg:#161412;--inv-fg:#F2EFE6;--hot:#FF7A5C;--shadow:#161412;--line:#161412;--cut-1:#C9341B;--cut-2:#161412;
+  --inv-bg:#161412;--inv-fg:#F2EFE6;--hot:#FF7A5C;--shadow:#161412;--line:#161412;
   --spring:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4vw,56px);--maxw:1320px;--bw:3px;
-  --slab:'Alfa Slab One',Georgia,serif;--sans:'Work Sans',system-ui,sans-serif;
+  --slab:'Alfa Slab One','Slab Fallback',Georgia,serif;--sans:'Work Sans','Work Fallback',system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#141210;--fg:#EFEADD;--muted:#B5AD9D;--accent:#FF6A4E;--on-accent:#141210;--panel:#201C18;--field:#1C1815;
-  --inv-bg:#26211C;--inv-fg:#EFEADD;--hot:#FF6A4E;--shadow:#FF6A4E;--line:#EFEADD;--cut-1:#FF6A4E;--cut-2:#EFEADD;color-scheme:dark}}
+  --inv-bg:#26211C;--inv-fg:#EFEADD;--hot:#FF6A4E;--shadow:#FF6A4E;--line:#EFEADD;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141210;--fg:#EFEADD;--muted:#B5AD9D;--accent:#FF6A4E;--on-accent:#141210;--panel:#201C18;--field:#1C1815;
-  --inv-bg:#26211C;--inv-fg:#EFEADD;--hot:#FF6A4E;--shadow:#FF6A4E;--line:#EFEADD;--cut-1:#FF6A4E;--cut-2:#EFEADD;color-scheme:dark}
+  --inv-bg:#26211C;--inv-fg:#EFEADD;--hot:#FF6A4E;--shadow:#FF6A4E;--line:#EFEADD;color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
@@ -107,22 +110,6 @@ h4{font:700 18px/1.25 var(--sans)}
 }
 @media (min-width:1101px){.bar-donate{display:none}}
 
-/* page cut transition (clip-path only) */
-.cut{position:fixed;inset:0;z-index:300;pointer-events:none;clip-path:polygon(0 130%,100% 130%,100% 140%,0 140%);visibility:hidden}
-.cut-a{background:var(--cut-1)}
-.cut-b{background:var(--cut-2)}
-@keyframes cut-a{from{clip-path:polygon(0.0% -15.1%,7.1% -16.9%,17.7% -15.1%,25.3% -19.5%,33.0% -12.2%,41.1% -12.1%,50.5% -14.2%,58.2% -20.1%,67.2% -15.8%,75.5% -18.1%,82.3% -19.0%,92.4% -10.6%,100.0% -10.0%,100% 130%,0% 130%)}to{clip-path:polygon(0.0% 112.9%,7.1% 111.1%,17.7% 112.9%,25.3% 108.5%,33.0% 115.8%,41.1% 115.9%,50.5% 113.8%,58.2% 107.9%,67.2% 112.2%,75.5% 109.9%,82.3% 109.0%,92.4% 117.4%,100.0% 118.0%,100% 130%,0% 130%)}}
-@keyframes cut-b{from{clip-path:polygon(0.0% -15.7%,7.8% -12.3%,17.6% -10.5%,26.2% -18.5%,33.1% -12.8%,43.1% -13.5%,48.8% -14.1%,59.2% -20.7%,67.7% -21.7%,74.0% -17.4%,83.9% -13.0%,91.8% -19.0%,100.0% -16.0%,100% 130%,0% 130%)}to{clip-path:polygon(0.0% 112.3%,7.8% 115.7%,17.6% 117.5%,26.2% 109.5%,33.1% 115.2%,43.1% 114.5%,48.8% 113.9%,59.2% 107.3%,67.7% 106.3%,74.0% 110.6%,83.9% 115.0%,91.8% 109.0%,100.0% 112.0%,100% 130%,0% 130%)}}
-
-@media (prefers-reduced-motion:no-preference){
-  .cut{visibility:visible}
-  .cut-a{animation:cut-a .8s .16s cubic-bezier(.7,0,.2,1) both}
-  .cut-b{animation:cut-b .8s 0s cubic-bezier(.7,0,.2,1) both}
-  .cut-leaving .cut-a{animation:cut-a .5s 0s cubic-bezier(.7,0,.2,1) reverse both}
-  .cut-leaving .cut-b{animation:cut-b .5s .12s cubic-bezier(.7,0,.2,1) reverse both}
-  .cut-leaving .cut{pointer-events:auto}
-}
-
 /* halftone canvases */
 .halftone{position:absolute;pointer-events:none;color:var(--fg);display:block}
 @media (prefers-reduced-motion:no-preference){
@@ -138,19 +125,15 @@ h4{font:700 18px/1.25 var(--sans)}
 .hero-h .l1,.hero-h .l2{display:block;white-space:nowrap}
 .hero-h em{font-style:normal;color:var(--accent)}
 .hero-copy .lede{margin-top:26px;max-width:26em}
-@media (prefers-reduced-motion:no-preference){
-  .hero-h .l1{animation:rise .9s .55s var(--spring) both}
-  .hero-h .l2{animation:rise .9s .7s var(--spring) both}
-  .hero-copy .lede{animation:rise .9s .85s var(--spring) both}
-  .hero-copy .cta-row{animation:rise .9s 1s var(--spring) both}
-}
+/* The hero is readable on first paint: the headline settles by a few pixels, nothing fades in. */
+@media (prefers-reduced-motion:no-preference){.hero-h{animation:settle .28s var(--spring)}}
+@keyframes settle{from{transform:translateY(10px)}}
 @keyframes rise{from{opacity:0;transform:translateY(34px) rotate(-1deg)}to{opacity:1;transform:none}}
 .sign-stage{position:relative;height:min(640px,calc(100dvh - 170px));min-height:480px}
 .ground{position:absolute;left:0;right:0;bottom:44px;border-top:4px solid var(--fg)}
 .sign{position:absolute;inset-inline:0;margin-inline:auto;bottom:16px;width:min(380px,92%);transform-origin:50% 100%;transform:rotate(3deg);will-change:transform;--a:1}
 .sign.is-swing{animation:swing 2.4s ease-in-out both}
 .sign.is-swing-2{animation:swing2 2.4s ease-in-out both}
-@media (prefers-reduced-motion:no-preference){.sign{animation:swing 2.6s 1.1s ease-in-out both}}
 .sign-board-wrap{container-type:inline-size}
 .sign-board{position:relative;aspect-ratio:4/5;background:var(--inv-bg);color:var(--inv-fg);padding:8cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:14px 14px 0 var(--accent);overflow:hidden}
 .sb-dots{right:0;bottom:0;width:70%;height:50%;color:var(--hot);opacity:.5}

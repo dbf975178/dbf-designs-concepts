@@ -322,7 +322,7 @@ window.I18N={
 "t315": "Keyboard and screen readers",
 "t316": "Every page has a skip link, landmarks and one main heading. Forms use visible labels and announce errors. Dialogs trap focus and close with Escape.",
 "t317": "Motion",
-"t318": "If your device asks for reduced motion, the swinging sign, drifting dots and page transitions turn off.",
+"t318": "If your device asks for reduced motion, the swinging sign and drifting dots turn off.",
 "t319": "Tell us what is wrong",
 "t320": "This is a fictional concept. A live campaign would publish an accessibility contact here and answer within two business days."
 },
@@ -648,7 +648,7 @@ window.I18N={
 "t315": "Teclado y lectores de pantalla",
 "t316": "Cada página tiene un enlace para saltar, regiones y un solo encabezado principal. Los formularios usan etiquetas visibles y anuncian los errores. Los diálogos retienen el foco y se cierran con Escape.",
 "t317": "Movimiento",
-"t318": "Si tu dispositivo pide menos movimiento, el letrero que se mece, los puntos que se desplazan y las transiciones de página se desactivan.",
+"t318": "Si tu dispositivo pide menos movimiento, el letrero que se mece y los puntos que se desplazan se desactivan.",
 "t319": "Cuéntanos qué falla",
 "t320": "Este es un concepto ficticio. Una campaña real publicaría aquí un contacto de accesibilidad y respondería en dos días hábiles."
 }
@@ -733,23 +733,6 @@ window.I18N={
     s.addEventListener("animationend", function () { busy = false; s.style.setProperty("--a", "1"); });
     s.addEventListener("pointerenter", go);
     s.addEventListener("pointerdown", go);
-  }
-
-  /* Cut paper page transitions between pages. */
-  function transitions() {
-    if (reduce) return;
-    doc.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[href]");
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (a.target && a.target !== "_self" || a.hasAttribute("download")) return;
-      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
-      if (u.origin !== location.origin) return;
-      if (u.pathname === location.pathname && (u.hash || u.search === location.search)) return;
-      e.preventDefault();
-      root.classList.add("cut-leaving");
-      setTimeout(function () { location.href = a.href; }, 640);
-    });
-    window.addEventListener("pageshow", function (e) { if (e.persisted) root.classList.remove("cut-leaving"); });
   }
 
   /* Demo forms: validation in the current language, success state, nothing is sent. */
@@ -1038,7 +1021,7 @@ window.I18N={
 
   function init() {
     cutReveals();
-    persist(); halftones(); swing(); transitions(); forms(); events(); donate(); signGen();
+    persist(); halftones(); swing(); forms(); events(); donate(); signGen();
     $$('a[href^="#"]').forEach(function (a) { if (a.getAttribute("href") === "#") a.removeAttribute("href"); });
   }
   if (doc.readyState === "complete") init(); else window.addEventListener("DOMContentLoaded", init);
