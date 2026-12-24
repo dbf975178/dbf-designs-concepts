@@ -11,7 +11,7 @@
 <script src="../site.js" defer></script><script src="../../../assets/shared.js" defer></script>
 </head><body data-page="volunteer">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<div class="notice" data-notice hidden role="region" aria-label="Announcement" data-i18n-attr="aria-label:nb.aria"><p><i class="ph ph-megaphone" aria-hidden="true"></i><span><span data-i18n="nb.t">Early voting starts February 16 (example date).</span></span> <a href="../events/"><span data-i18n="btn.findevent">Find an event</span></a></p>
+<div class="notice" data-notice hidden role="region" aria-label="Announcement" data-i18n-attr="aria-label:nb.aria"><p><i class="ph ph-megaphone" aria-hidden="true"></i><span><span data-i18n="nb.t">Early voting starts February 16.</span></span> <a href="../events/"><span data-i18n="btn.findevent">Find an event</span></a></p>
 <button class="notice__x" type="button" data-notice-close aria-label="Dismiss announcement" data-i18n-attr="aria-label:nb.close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
 <header class="hdr on-blue" data-header><div class="hdr__in">
 <a class="logo" href="../" aria-label="Riley for Mayor, home" data-i18n-attr="aria-label:aria.home"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill="#FFD23F"/><rect x="16" y="15" width="8" height="34" fill="#14142B"/><rect x="16" y="15" width="28" height="8" fill="#14142B"/><rect x="16" y="30" width="28" height="8" fill="#14142B"/><rect x="36" y="15" width="8" height="23" fill="#14142B"/><polygon points="30,38 40,38 50,49 40,49" fill="#1B3BFF"/></svg><span class="logo__txt">Riley<span class="logo__sub"> <span data-i18n="logo.sub">for Mayor</span></span></span></a>
@@ -25,7 +25,7 @@
 <fieldset><legend class="legend" data-i18n="vol.f1">Choose your shifts</legend>
 <div class="chips" data-filter-group="shifts" role="group" aria-label="Shift type" data-i18n-attr="aria-label:vol.type"><button class="chip-btn" type="button" data-filter="all"><span data-i18n="cat.all">All</span></button><button class="chip-btn" type="button" data-filter="phone"><span data-i18n="cat.phone">Phone bank</span></button><button class="chip-btn" type="button" data-filter="canvass"><span data-i18n="cat.canvass">Canvass</span></button></div>
 <div class="shifts" data-render="shifts"></div><p class="field-error" data-error-for="shiftpick" aria-live="polite" hidden></p>
-<p class="note" style="margin-top:6px"><span data-i18n="vol.note">Open spots are example data.</span></p></fieldset>
+</fieldset>
 <fieldset><legend class="legend" data-i18n="vol.f2">Your details</legend>
 <div class="fields-2"><div class="field"><label for="v-name"><span data-i18n="f.name">Full name</span></label><input id="v-name" name="name" autocomplete="name" required><p class="field-error" data-error-for="name" aria-live="polite" hidden></p></div>
 <div class="field"><label for="v-phone"><span data-i18n="f.phone">Mobile phone</span></label><input id="v-phone" name="phone" type="tel" autocomplete="tel" required><p class="field-error" data-error-for="phone" aria-live="polite" hidden></p><p class="note sms-consent" data-i18n="sms.consent">By giving your mobile number you agree to get texts from Carter for Mayor. Message and data rates may apply. Reply STOP to opt out.</p></div>
@@ -40,7 +40,7 @@
 <aside class="vol__side" aria-label="Your shifts" data-i18n-attr="aria-label:vol.side"><h2 class="legend" style="font-size:1.5rem" data-i18n="vol.side.h">Your shifts</h2><p class="picked" id="picked-count" aria-live="polite"></p><ul class="picked-list" id="picked-live"></ul>
 <p class="note"><span data-i18n="vol.side.n">We will text you a link to confirm. Change or cancel any time.</span></p></aside></div></div></section>
 <section class="sec sec--tint" id="supporter"><div class="wrap split split--even split--top"><div class="stack-gap"><h2 class="h2" data-i18n="sp.h">Not ready for a shift?</h2><p class="lead" data-i18n="sp.p">Join as a supporter. We will send one update a week and ask once a month.</p>
-<p class="note"><span data-i18n="sp.n">Fields match common NGP VAN and EveryAction sign-up forms. Demo only, nothing is sent.</span></p></div>
+</div>
 <div class="pledge"><form data-demo-form novalidate data-list="supporter"><div class="fields-2"><div class="field"><label for="sp-name"><span data-i18n="f.name">Full name</span></label><input id="sp-name" name="name" autocomplete="name" required><p class="field-error" data-error-for="name" aria-live="polite" hidden></p></div>
 <div class="field"><label for="sp-email"><span data-i18n="f.email">Email</span></label><input id="sp-email" name="email" type="email" autocomplete="email" required><p class="field-error" data-error-for="email" aria-live="polite" hidden></p></div>
 <div class="field"><label for="sp-phone"><span data-i18n="f.phone">Mobile phone</span></label><input id="sp-phone" name="phone" type="tel" autocomplete="tel" required><p class="field-error" data-error-for="phone" aria-live="polite" hidden></p><p class="note sms-consent" data-i18n="sms.consent">By giving your mobile number you agree to get texts from Carter for Mayor. Message and data rates may apply. Reply STOP to opt out.</p></div>
