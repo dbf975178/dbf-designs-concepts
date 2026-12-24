@@ -136,7 +136,8 @@
       });
       store.set(siteKey + ":lang", lang);
     };
-    var initial = store.get(siteKey + ":lang") || "en";
+    /* DBF_LANG is set by the inline head script, which also hides the page until the dictionary is applied. */
+    var initial = window.DBF_LANG || store.get(siteKey + ":lang") || "en";
     if (!dict[initial]) initial = "en";
     $$("[data-lang-btn]").forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-lang-btn")); }); });
     if (initial !== "en") apply(initial); else $$("[data-lang-btn]").forEach(function (b) { var on = b.getAttribute("data-lang-btn") === "en"; b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("is-on", on); });
@@ -445,6 +446,6 @@
     io.observe(mark);
   }
 
-  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); initCountdownState(); initScrollPopup(); }
+  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); initCountdownState(); initScrollPopup(); root.classList.remove("i18n-wait"); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();
