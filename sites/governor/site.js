@@ -876,10 +876,9 @@ window.I18N={
     }
     amtBtns.forEach(function (b) { b.addEventListener("click", function () { amount = parseInt(b.getAttribute("data-amt"), 10); custom.value = ""; clearAmtErr(); paint(); }); });
     custom.addEventListener("input", function () {
-      /* Whole dollars: typing 12.50 gives $12, never $1,250. */
-      var raw = custom.value.replace(/[^0-9.]/g, ""), dot = raw.indexOf("."), whole = (dot < 0 ? raw : raw.slice(0, dot)).slice(0, 4);
-      custom.value = dot < 0 ? whole : whole + "." + raw.slice(dot + 1).replace(/\./g, "").slice(0, 2);
-      amount = parseInt(whole, 10) || 0; clearAmtErr(); paint();
+      /* Whole dollars. "12.50" is $12, never $1,250; a minus sign or letters are not an amount. */
+      var raw = custom.value.replace(/[$,\s]/g, "");
+      amount = /^\d+(\.\d*)?$/.test(raw) ? Math.floor(parseFloat(raw)) : 0; clearAmtErr(); paint();
     });
     $$("[data-freq-btn]", root_).forEach(function (b) {
       b.addEventListener("click", function () {
