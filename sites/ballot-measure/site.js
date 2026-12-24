@@ -192,7 +192,7 @@ window.I18N={"en": {"sms.consent": "By giving your mobile number you agree to ge
         copyText(t).then(done, done);
       });
     });
-    var link = $("[data-kit-link]"); if (link) link.textContent = new URL("../", location.href).href.replace(/^https?:\/\//, "");
+    var link = $("[data-kit-link]"); if (link) link.textContent = location.protocol === "file:" ? "yeson12.example" : new URL("../", location.href).href.replace(/^https?:\/\//, "");
     var sh = $("[data-share]");
     if (sh) { if (navigator.share) sh.addEventListener("click", function () { navigator.share({ title: "Yes on 12", url: new URL("../", location.href).href }).catch(function () {}); }); else sh.hidden = true; }
   }
