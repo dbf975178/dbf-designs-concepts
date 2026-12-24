@@ -814,3 +814,15 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
   .faq-grid .form-panel{order:2}
 }
 html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
+
+/* Events: add to calendar menu */
+.cal-menu{position:relative;display:inline-block}
+.cal-menu>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cal-menu>summary::-webkit-details-marker{display:none}
+.cal-menu>summary::marker{content:""}
+.cal-menu .cal-caret::before{display:inline-block}
+.cal-menu[open] .cal-caret::before{transform:rotate(180deg)}
+.cal-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:240px;max-width:calc(100vw - 16px);padding:6px;text-align:left;background:var(--panel);color:var(--fg);border:2px solid var(--fg);border-radius:var(--r);box-shadow:4px 4px 0 var(--fg)}
+.cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:700 .95rem var(--body);border-radius:4px}
+.cal-pop a:hover,.cal-pop button:hover{background:var(--soft)}
+.cal-open{position:relative;z-index:8}

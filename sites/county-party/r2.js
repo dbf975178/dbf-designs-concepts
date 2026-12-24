@@ -132,8 +132,8 @@
           '<div class="fi-b"><h3>' + esc(e.title[lang()]) + '</h3><p class="fi-m">' + esc(t("fd.when", { date: s.toLocaleDateString(loc(), { weekday: "long", month: "long", day: "numeric" }), start: fmtT(s), end: fmtT(en) })) + " &middot; " + esc(e.place) + "</p>" +
           '<p class="fi-s">' + esc(sp ? t("fd.spots", { n: sp }) : t("fd.full")) + "</p></div>" +
           '<div class="fi-a"><button type="button" class="btn btn-primary btn-sm" data-rsvp="' + e.id + '">' + esc(t(sp ? "fd.rsvp" : "fd.wait")) + "</button>" +
-          '<div class="fi-links"><button type="button" class="lk" data-ics="' + e.id + '"><i class="ph ph-calendar-plus" aria-hidden="true"></i>' + esc(t("fd.cal")) + "</button>" +
-          '<a class="lk" href="' + esc(gcal(e)) + '" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out" aria-hidden="true"></i>' + esc(t("fd.gcal")) + "</a></div></div></li>";
+          '<details class="cal-menu" data-cal-menu><summary class="lk" aria-expanded="false"><i class="ph ph-calendar-plus" aria-hidden="true"></i>' + esc(t("fd.cal")) + '<i class="ph ph-caret-down cal-caret" aria-hidden="true"></i></summary><div class="cal-pop"><button type="button" data-ics="' + e.id + '"><i class="ph ph-download-simple" aria-hidden="true"></i>' + esc(t("cal.ics")) + "</button>" +
+          '<a href="' + esc(gcal(e)) + '" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out" aria-hidden="true"></i>' + esc(t("cal.g")) + "</a></div></details></div></li>";
       }).join("");
       var empty = $("[data-feed-empty]"), more = $("[data-feed-more]");
       if (empty) empty.hidden = l.length > 0;

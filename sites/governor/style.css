@@ -875,3 +875,15 @@ fieldset.field{padding:0;border:0}
 [data-theme="dark"] input[type="checkbox"]:not(:focus-visible){color-scheme:dark;outline:1.5px solid currentColor;outline-offset:-1px}
 [data-theme="dark"] input[type="checkbox"]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"]{color-scheme:dark}:root:not([data-theme="light"]) input[type="checkbox"]:not(:focus-visible){outline:1.5px solid currentColor;outline-offset:-1px}}
+
+/* Events: add to calendar menu */
+.cal-menu{position:relative;display:inline-block}
+.cal-menu>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cal-menu>summary::-webkit-details-marker{display:none}
+.cal-menu>summary::marker{content:""}
+.cal-menu .cal-caret::before{display:inline-block}
+.cal-menu[open] .cal-caret::before{transform:rotate(180deg)}
+.cal-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:240px;max-width:calc(100vw - 16px);padding:6px;text-align:left;background:var(--bg);color:var(--fg);border:var(--bw) solid var(--line);box-shadow:6px 6px 0 var(--shadow)}
+.cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:700 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em}
+.cal-pop a:hover,.cal-pop button:hover{background:var(--panel)}
+.cal-open{position:relative;z-index:8}

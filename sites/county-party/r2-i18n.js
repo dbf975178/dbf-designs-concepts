@@ -532,3 +532,5 @@
 (function(){var d=window.I18N;d.en["find.numh"]="Just the number, like 412.";d.es["find.numh"]="Solo el número, como 412.";})();
 /* Seat labels */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"seat.d2": "District 2", "seat.d3": "District 3", "seat.d17": "District 17", "seat.al": "At-large", "seat.cw": "Countywide", "seat.v4": "Division 4", "seat.v7": "Division 7"});Object.assign(d.es,{"seat.d2": "Distrito 2", "seat.d3": "Distrito 3", "seat.d17": "Distrito 17", "seat.al": "General", "seat.cw": "Todo el condado", "seat.v4": "División 4", "seat.v7": "División 7"});})();
+/* Calendar menu */
+(function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();

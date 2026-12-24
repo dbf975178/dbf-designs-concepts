@@ -141,3 +141,5 @@
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Yes on 12 on Facebook", "soc.instagram": "Yes on 12 on Instagram", "soc.bluesky": "Yes on 12 on Bluesky"});Object.assign(d.es,{"soc.facebook": "Sí a la 12 en Facebook", "soc.instagram": "Sí a la 12 en Instagram", "soc.bluesky": "Sí a la 12 en Bluesky"});})();
+/* Calendar menu */
+(function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();

@@ -332,6 +332,38 @@
     });
   }
 
-  function init() { initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); }
+  /* Add-to-calendar menu: <details class="cal-menu" data-cal-menu><summary></summary><div class="cal-pop"></div></details> */
+  function initCalMenu() {
+    var all = "details[data-cal-menu]";
+    var close = function (d, focus) {
+      if (!d.open) return;
+      d.open = false;
+      var s = $("summary", d); if (focus && s) s.focus();
+    };
+    doc.addEventListener("toggle", function (e) {
+      var d = e.target; if (!d.matches || !d.matches(all)) return;
+      var sum = $("summary", d), pop = $(".cal-pop", d), row = d.closest("li,article,.ev,.ev-row,.fi");
+      sum.setAttribute("aria-expanded", d.open ? "true" : "false");
+      if (row) row.classList.toggle("cal-open", d.open);
+      if (!d.open) return;
+      $$(all).forEach(function (o) { if (o !== d) close(o); });
+      pop.style.transform = "";
+      var r = pop.getBoundingClientRect(), max = root.clientWidth - 8;
+      var dx = r.right > max ? max - r.right : 0;
+      if (r.left + dx < 8) dx = 8 - r.left;
+      if (dx) pop.style.transform = "translateX(" + Math.round(dx) + "px)";
+    }, true);
+    doc.addEventListener("click", function (e) {
+      $$(all).forEach(function (d) {
+        if (!d.contains(e.target)) close(d);
+        else if (e.target.closest(".cal-pop a, .cal-pop button")) setTimeout(function () { close(d, true); }, 60);
+      });
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") $$(all).forEach(function (d) { close(d, true); });
+    });
+  }
+
+  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();

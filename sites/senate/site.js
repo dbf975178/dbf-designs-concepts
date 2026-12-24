@@ -316,3 +316,5 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Jonah Ellery on Facebook", "soc.instagram": "Jonah Ellery on Instagram", "soc.youtube": "Jonah Ellery on YouTube"});Object.assign(d.es,{"soc.facebook": "Jonah Ellery en Facebook", "soc.instagram": "Jonah Ellery en Instagram", "soc.youtube": "Jonah Ellery en YouTube"});})();
+/* Calendar menu */
+(function(){var d=window.I18N;Object.assign(d.en,{"cal.ics":"Apple or Outlook (.ics)","cal.g":"Google Calendar"});Object.assign(d.es,{"cal.ics":"Apple u Outlook (.ics)","cal.g":"Google Calendar"});})();

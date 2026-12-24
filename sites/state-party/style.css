@@ -578,8 +578,6 @@ html.notice-off .notice{display:none}
 .feed-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:26px;padding:12px 16px;border:1.5px solid var(--line-strong);border-radius:var(--r);background:var(--surface)}
 .feed-head p{display:flex;align-items:center;gap:10px;font-weight:600}
 .feed-head .ph{font-size:1.3rem;color:var(--accent-text)}
-.ev-links{margin-top:10px}
-.ev-links .link{min-height:44px}
 
 /* Countdown + video (home) */
 .watch{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,4vw,64px);align-items:stretch}
@@ -837,3 +835,15 @@ a.link:has(>i):has(>span){text-decoration:none}a.link:has(>i)>span{text-decorati
 [data-theme="dark"] input[type="checkbox"]:not(:focus-visible){color-scheme:dark;outline:1.5px solid currentColor;outline-offset:-1px}
 [data-theme="dark"] input[type="checkbox"]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"]{color-scheme:dark}:root:not([data-theme="light"]) input[type="checkbox"]:not(:focus-visible){outline:1.5px solid currentColor;outline-offset:-1px}}
+
+/* Events: add to calendar menu */
+.cal-menu{position:relative;display:inline-block}
+.cal-menu>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cal-menu>summary::-webkit-details-marker{display:none}
+.cal-menu>summary::marker{content:""}
+.cal-menu .cal-caret::before{display:inline-block}
+.cal-menu[open] .cal-caret::before{transform:rotate(180deg)}
+.cal-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:240px;max-width:calc(100vw - 16px);padding:6px;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line-strong);border-radius:var(--r);box-shadow:var(--shadow)}
+.cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:800 1.02rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:calc(var(--r) - 4px)}
+.cal-pop a:hover,.cal-pop button:hover{background:var(--bg2)}
+.cal-open{position:relative;z-index:8}

@@ -802,3 +802,15 @@ a.link-arrow{text-decoration:none}a.link-arrow>span{text-decoration:underline}
   :root:not([data-theme="light"]) .wall__logo path[fill="#14142B"]{fill:#FFD23F}
   :root:not([data-theme="light"]) .wall__logo path[fill="#14142B"]+text{fill:#14142B}
 }
+
+/* Events: add to calendar menu */
+.cal-menu{position:relative;display:inline-block}
+.cal-menu>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cal-menu>summary::-webkit-details-marker{display:none}
+.cal-menu>summary::marker{content:""}
+.cal-menu .cal-caret::before{display:inline-block}
+.cal-menu[open] .cal-caret::before{transform:rotate(180deg)}
+.cal-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:240px;max-width:calc(100vw - 16px);padding:6px;text-align:left;background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--r-sm);box-shadow:0 6px 0 rgba(20,20,43,.9)}
+.cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;border-radius:999px}
+.cal-pop a:hover,.cal-pop button:hover{background:var(--tint)}
+.cal-open{position:relative;z-index:8}

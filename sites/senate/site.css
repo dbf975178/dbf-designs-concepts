@@ -702,7 +702,6 @@ html:not(.nbar-off){--bar-h:44px}
 .feed-t .btn-line{color:var(--ink)}
 .ev-ty{font:700 14.5px var(--fb);color:var(--accent);margin-bottom:4px;letter-spacing:.03em}
 .ev-act{max-width:360px;align-items:center}
-.ev-g{font-size:15.5px;min-height:44px}
 @media(max-width:860px){.ev-act{max-width:none}}
 
 /* take action */
@@ -820,3 +819,15 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-underline
 /* Second review fixes */
 @media(max-width:900px){.don .embed{order:-1}}
 @media(max-width:700px){.gc1{grid-row:span 2;height:auto}}
+
+/* Events: add to calendar menu */
+.cal-menu{position:relative;display:inline-block}
+.cal-menu>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cal-menu>summary::-webkit-details-marker{display:none}
+.cal-menu>summary::marker{content:""}
+.cal-menu .cal-caret::before{display:inline-block}
+.cal-menu[open] .cal-caret::before{transform:rotate(180deg)}
+.cal-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:240px;max-width:calc(100vw - 16px);padding:6px;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 36px -20px rgba(6,26,64,.55)}
+.cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:700 16px var(--fb);border-radius:var(--r)}
+.cal-pop a:hover,.cal-pop button:hover{background:var(--bg2)}
+.cal-open{position:relative;z-index:8}
