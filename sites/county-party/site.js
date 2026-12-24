@@ -320,7 +320,7 @@
     }
     function check(n) {
       var bad = null;
-      if (n === 1) { var a = parseInt(form.elements.amount.value, 10) || 0; err("amount", a >= 1 ? "" : t("js.amtbad")); if (a < 1) bad = $("[data-amount],[data-custom-amount]", fl); }
+      if (n === 1) { var a = parseInt(form.elements.amount.value, 10) || 0; var am = a < 1 ? "js.amtbad" : a > 5000 ? "js.amtmax" : ""; err("amount", am ? t(am) : ""); if (am) bad = $("[data-amount],[data-custom-amount]", fl); }
       if (n === 2) {
         var nm = form.elements.name, em = form.elements.email, zp = form.elements.zip, ag = form.elements.agree;
         var c = function (f, key, msg) { err(key, msg); if (msg && !bad) bad = f; };
