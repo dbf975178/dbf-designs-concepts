@@ -843,3 +843,11 @@ a.link{text-decoration:none}a.link>span{text-decoration:underline;text-underline
 #news .n-src{grid-area:src;display:flex;flex-wrap:wrap;gap:4px 10px}
 #news .nrow summary i{grid-area:caret;align-self:start;margin-top:6px}
 #news .n-body{padding-left:0;padding-bottom:30px}
+
+/* Inner-page pass: dark footer field, venue line wrapping, small tap targets */
+:root[data-theme="dark"] .ftr .field input{background:var(--surface);color:var(--ink);border-color:var(--field)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftr .field input{background:var(--surface);color:var(--ink);border-color:var(--field)}}
+.meta>span:has(>.ph-map-pin){display:block}
+.meta>span:has(>.ph-map-pin)>i{margin-right:7px;vertical-align:-1px}
+.hdr .logo{min-height:44px}
+.lg-d a{min-width:40px}
