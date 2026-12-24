@@ -828,3 +828,7 @@ a.link-arrow{text-decoration:none}a.link-arrow>span{text-decoration:underline}
 .teaser__b .xp{display:flex;flex-direction:column;justify-content:space-between}
 @media (max-width:860px){.teaser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(70%,260px);overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8px 40px}
 .teaser>div{scroll-snap-align:start}}
+
+/* Inner-page pass: keep the focus ring visible on butter, tangerine and pink panels in dark mode */
+.hostpanel,.scard:not(.scard--blue){--focus:var(--ink)}
+.tpanel:focus-visible,.spanel:focus-visible{outline:3px solid var(--focus);outline-offset:6px}
