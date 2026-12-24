@@ -558,7 +558,6 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .cd>div{border-top:3px solid var(--rule);padding-top:10px}
 .cd b{display:block;font:400 clamp(3.6rem,10vw,8.5rem)/.9 var(--display);color:var(--sign);font-variant-numeric:tabular-nums}
 .cd span{font-weight:800}
-.signup-stack h3{font-size:1.9rem;margin-bottom:14px}
 .split-hr{border:0;border-top:2px solid var(--hair);margin:26px 0}
 .sms .sms-link{margin-bottom:16px;width:100%}
 .sms .tcpa{font-size:.875rem;color:var(--muted);margin-top:12px;max-width:56ch;line-height:1.45}
@@ -782,18 +781,7 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 .g5 .g-item img{object-position:12% 50%}
 
 /* Quick signup band under the hero */
-.qj{padding-block:26px}
-.qj-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px clamp(24px,4vw,56px);align-items:center}
-.qj-line{font-weight:800;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.25}
-.qj-box{min-width:0}
-.qj-form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:start;margin:0}
-.qj .field{margin:0;min-width:0}
-.qj-form .btn{margin-top:29px}
-.qj-ok{display:flex;gap:12px;align-items:center;font-weight:700}
-.qj-ok[hidden]{display:none}
-.qj-ok .ph{font-size:2rem;flex:none}
-@media (max-width:900px){.qj-in{grid-template-columns:1fr}}
-@media (max-width:560px){.qj-form{grid-template-columns:128px minmax(0,1fr)}.qj-email{grid-column:1/-1}.qj-form .btn{align-self:start;width:100%;padding-inline:12px}}
+
 .field .sms-consent{margin-top:6px}
 :has(> .field > .sms-consent) > .field{align-content:start}
 /* footer social links */
@@ -826,3 +814,15 @@ html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
 .cal-pop a,.cal-pop button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 12px;border:0;background:transparent;color:inherit;white-space:nowrap;text-align:left;text-decoration:none;cursor:pointer;font:700 .95rem var(--body);border-radius:4px}
 .cal-pop a:hover,.cal-pop button:hover{background:var(--soft)}
 .cal-open{position:relative;z-index:8}
+
+/* Updates index layout */
+#main .news-list{display:grid;gap:14px}
+#main .news-list>.news-row{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,4vw,48px);border:3px solid var(--ink);border-radius:var(--r);background:var(--panel);color:var(--fg)}
+#main .news-list>.news-row[hidden]{display:none}
+#main .news-list>.news-row:nth-child(3n+1){background:var(--sign);color:#141416;--muted:#2B2A25}
+#main .news-list>.news-row:nth-child(3n+2){background:#141416;color:#FAF6E8;--muted:#D6D2C0;border-color:#FFD21F}
+#main .news-list>.news-row time{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;border-bottom:6px solid currentColor;padding-bottom:6px}
+#main .news-list>.news-row h3{font-size:clamp(2rem,4.4vw,3.6rem);max-width:20em;color:inherit}
+#main .news-list>.news-row .btn{align-self:flex-end}
+#main .news-list>.news-row:nth-child(3n+1) .btn{color:#141416;border-color:#141416}
+#main .news-list>.news-row:nth-child(3n+2) .btn{color:#FAF6E8;border-color:#FAF6E8}
