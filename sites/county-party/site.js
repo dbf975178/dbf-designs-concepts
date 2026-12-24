@@ -111,7 +111,7 @@
   if (hz) hz.addEventListener("submit", function (e) {
     e.preventDefault();
     var z = hz.zip.value.trim(), er = $("[data-zip-err]", hz);
-    if (!/^\d{5}$/.test(z)) { er.textContent = t("js.zipbad"); er.hidden = false; hz.zip.setAttribute("aria-invalid", "true"); hz.zip.focus(); return; }
+    if (!/^\d{5}$/.test(z)) { er.textContent = t("js.zipbad"); er.hidden = false; hz.zip.setAttribute("aria-invalid", "true"); hz.zip.setAttribute("aria-describedby", "home-zip-err"); hz.zip.focus(); return; }
     location.href = "find-your-precinct/?zip=" + z;
   });
   function today() { var n = new Date(); return mk(n.getFullYear(), n.getMonth() + 1, n.getDate()); }

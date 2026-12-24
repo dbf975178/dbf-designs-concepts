@@ -141,7 +141,14 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
         var h = $("h2", panels[3]); h.setAttribute("tabindex", "-1"); h.focus();
       }, 700);
     });
-    var again = $("[data-restart]", w); if (again) again.addEventListener("click", function () { location.reload(); });
+    var again = $("[data-restart]", w); if (again) again.addEventListener("click", function () { try { sessionStorage.setItem("senate:restart", "1"); } catch (e) {} location.reload(); });
+    /* After "Start over" reloads the page, put focus back at the start of the form rather than on the page body. */
+    try {
+      if (sessionStorage.getItem("senate:restart")) {
+        sessionStorage.removeItem("senate:restart");
+        var first = $("h2", panels[0]); if (first) { first.setAttribute("tabindex", "-1"); first.focus(); }
+      }
+    } catch (e) {}
   }
   });
 })();

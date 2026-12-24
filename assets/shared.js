@@ -294,8 +294,8 @@
       tabs.forEach(function (tab, i) {
         tab.addEventListener("click", function () { pick(tab); });
         tab.addEventListener("keydown", function (e) {
-          var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -1;
-          if (j < 0) return; var n = tabs[(j + tabs.length) % tabs.length]; n.focus(); pick(n);
+          var j = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+          if (j < 0) return; e.preventDefault(); var n = tabs[(j + tabs.length) % tabs.length]; n.focus(); pick(n);
         });
       });
       pick(tabs.filter(function (x) { return x.getAttribute("aria-selected") === "true"; })[0] || tabs[0]);

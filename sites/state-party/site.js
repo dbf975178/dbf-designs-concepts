@@ -173,6 +173,7 @@ window.I18N={"en": {"home.soc1": "Start local.", "home.soc2": "Registration help
         b.addEventListener("keydown", function (e) {
           var dx = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, dy = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
           if (e.key === "Escape") { unpin(); return; }
+          if (e.key === "Home" || e.key === "End") { e.preventDefault(); tiles[e.key === "Home" ? 0 : tiles.length - 1].focus(); return; }
           if (!dx && !dy) return;
           e.preventDefault();
           var c = byId(b.getAttribute("data-id")), best = null, bs = 1e9;
