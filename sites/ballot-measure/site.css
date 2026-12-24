@@ -805,3 +805,12 @@ dialog.lb{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 .check input{color-scheme:light}
 .btn--text{text-decoration:none}
 .btn--text>span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* Second review fixes */
+@media(max-width:760px){.closing .road{display:none}}
+@media(max-width:860px){.has-bg>img.bg{display:none}}
+@media(max-width:700px){.tile.tall{aspect-ratio:1/1}}
+@media(max-width:860px){
+  .faq-grid .sticky{display:contents}
+  .faq-grid .form-panel{order:2}
+}
+html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
