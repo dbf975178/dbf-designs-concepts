@@ -376,6 +376,41 @@
     });
   }
 
-  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); }
+  /* Email pop-up on the home page (<dialog data-scroll-popup>). No timer: it opens when the visitor scrolls past 60% of the page,
+     at most once per browser session, and never again after it was closed or a signup was completed on any page. */
+  function initScrollPopup() {
+    var m = location.pathname.match(/\/sites\/([^\/]+)\//), key = "dbf:pop:" + (m ? m[1] : "site");
+    var sess = function (v) { try { if (v) sessionStorage.setItem(key, v); return sessionStorage.getItem(key); } catch (e) { return null; } };
+    var never = function () { store.set(key, "1"); };
+    ["demo:success", "gov:success", "psform:success"].forEach(function (type) {
+      doc.addEventListener(type, function (e) {
+        var f = e.target;
+        if (f && f.closest && (f.closest("dialog[data-scroll-popup]") || f.querySelector("input[type=email]"))) never();
+      });
+    });
+    var pop = $("dialog[data-scroll-popup]"); if (!pop) return;
+    pop.addEventListener("close", never);
+    if (store.get(key) || sess() || !("IntersectionObserver" in window) || typeof pop.showModal !== "function") return;
+    var mark = doc.createElement("div");
+    mark.setAttribute("aria-hidden", "true");
+    mark.style.cssText = "position:absolute;left:0;width:1px;visibility:hidden;pointer-events:none";
+    var line = function () { return 0.6 * (root.scrollHeight - window.innerHeight); };
+    /* The marker covers everything below the 60% line, so a jump straight to the footer still counts. */
+    var place = function () {
+      var top = line() + window.innerHeight;
+      mark.style.top = top + "px"; mark.style.height = Math.max(1, root.scrollHeight - top) + "px";
+    };
+    doc.body.appendChild(mark); place();
+    if ("ResizeObserver" in window) new ResizeObserver(place).observe(doc.body);
+    var io = new IntersectionObserver(function (en) {
+      if (!en[en.length - 1].isIntersecting || window.scrollY <= 0 || window.scrollY < line() - 2) return;
+      var a = doc.activeElement;
+      if (store.get(key) || $("dialog[open]") || root.classList.contains("nav-open") || (a && a.matches && a.matches("input,textarea,select,[contenteditable]"))) return;
+      io.disconnect(); mark.remove(); sess("1"); pop.showModal();
+    });
+    io.observe(mark);
+  }
+
+  function init() { initCalMenu(); initReveal(); initCount(); initNav(); initTheme(); initI18n(); initDonate(); initForms(); initFilter(); initModal(); initTabs(); initAccordion(); initPointer(); initCopy(); initScrollPopup(); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();

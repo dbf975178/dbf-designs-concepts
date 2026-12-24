@@ -32,28 +32,6 @@
     });
   }
 
-  /* Timed email dialog: once after ~12s or on exit intent. Never on donate (no dialog in that page). */
-  function initPop() {
-    var d = $("#email-pop");
-    if (!d || typeof d.showModal !== "function" || sget("bm:pop")) return;
-    var start = Date.now(), opened = false, timer = 0;
-    function open() {
-      if (opened || sget("bm:pop")) return;
-      var a = doc.activeElement;
-      if ($("dialog[open]") || root.classList.contains("nav-open") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { timer = setTimeout(open, 4000); return; }
-      opened = true;
-      try { d.showModal(); } catch (e) {}
-    }
-    timer = setTimeout(open, 12000);
-    doc.addEventListener("mouseout", function (e) {
-      if (opened || e.relatedTarget !== null || e.clientY > 0 || Date.now() - start < 4000) return;
-      if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-      clearTimeout(timer); open();
-    });
-    d.addEventListener("close", function () { sset("bm:pop", "1"); });
-    d.addEventListener("demo:success", function () { sset("bm:pop", "1"); });
-  }
-
   /* Copy buttons (data-copy) with translated feedback */
   function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
@@ -138,7 +116,7 @@
     afterLang(fixErrors);
   }
 
-  ready(function () { initNotice(); initPop(); initCopy(); initCountdown(); initLightbox(); initGoal(); initErrors(); });
+  ready(function () { initNotice(); initCopy(); initCountdown(); initLightbox(); initGoal(); initErrors(); });
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Yes on 12 on Facebook", "soc.instagram": "Yes on 12 on Instagram", "soc.bluesky": "Yes on 12 on Bluesky"});Object.assign(d.es,{"soc.facebook": "Sí a la 12 en Facebook", "soc.instagram": "Sí a la 12 en Instagram", "soc.bluesky": "Sí a la 12 en Bluesky"});})();

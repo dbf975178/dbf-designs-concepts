@@ -520,27 +520,7 @@ window.I18N_X={copied:"x1",progress:"x2"};
     var lg = $(".hdr .logo"); if (lg) lg.focus();
   });
 
-  /* Timed pop-up: once after about 12 seconds or on exit intent. Never on donate pages. */
-  var pop = $("#signup-pop");
-  if (pop && page !== "donate" && store.get("gov:pop") !== "1") {
-    var shown = false, timer = 0;
-    var open = function () {
-      if (shown) return;
-      var typing = doc.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(doc.activeElement.tagName);
-      if (typing || $$("dialog[open]").length) { timer = setTimeout(open, 8000); return; }
-      shown = true; store.set("gov:pop", "1");
-      if (typeof pop.showModal === "function") pop.showModal(); else pop.setAttribute("open", "");
-    };
-    timer = setTimeout(open, 12000);
-    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-      doc.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) { clearTimeout(timer); open(); } });
-    }
-  }
-  doc.addEventListener("gov:success", function (e) {
-    if (e.target && e.target.closest && e.target.closest("#signup-pop")) store.set("gov:pop", "1");
-  });
-
-  /* Countdown */
+/* Countdown */
   $$("[data-countdown]").forEach(function (el) {
     var target = new Date(el.getAttribute("data-countdown")), d = $("[data-cd=d]", el), h = $("[data-cd=h]", el), m = $("[data-cd=m]", el);
     var tick = function () {

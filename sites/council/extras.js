@@ -27,27 +27,6 @@
     });
   }
 
-  /* ---------- Timed email pop-up (once, never on donate pages) ---------- */
-  var pop = $("[data-pop]");
-  if (pop && !/\/donate\/?/.test(location.pathname) && store.get("council:pop") !== "1") {
-    var shown = false;
-    var show = function () {
-      if (shown) return;
-      if ($("dialog[open]")) { setTimeout(show, 5000); return; }
-      var a = doc.activeElement;
-      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { setTimeout(show, 6000); return; }
-      shown = true; store.set("council:pop", "1");
-      if (typeof pop.showModal === "function") pop.showModal(); else pop.setAttribute("open", "");
-    };
-    setTimeout(show, 12000);
-    doc.addEventListener("mouseout", function (e) {
-      if (!e.relatedTarget && e.clientY <= 0 && window.matchMedia("(hover:hover)").matches) show();
-    });
-  }
-  doc.addEventListener("demo:success", function (e) {
-    if (e.target && e.target.matches && e.target.matches("[data-newsletter]")) store.set("council:pop", "1");
-  });
-
   /* ---------- Countdown ---------- */
   var cd = $("[data-countdown]");
   if (cd) {

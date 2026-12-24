@@ -197,27 +197,6 @@ window.I18N={"en": {"iss1": "an hour as a federal wage floor by 2030, then tied 
       if (x) x.addEventListener("click", function () { set("nbar", "1"); root.classList.add("nbar-off"); sizeBar(); });
     }
 
-    /* Email pop-up: once, after about 12 seconds or on exit intent. Never on donate pages. */
-    var pop = $("[data-pop]");
-    if (pop && !/\/donate\//.test(location.pathname) && get("pop") !== "1") {
-      var shown = false, timer = 0;
-      var busy = function () {
-        var a = doc.activeElement;
-        return $$("dialog").some(function (d) { return d.open; }) || root.classList.contains("nav-open") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
-      };
-      var show = function () {
-        if (shown) return;
-        if (busy()) { clearTimeout(timer); timer = setTimeout(show, 5000); return; }
-        shown = true; clearTimeout(timer); set("pop", "1");
-        if (typeof pop.showModal === "function") pop.showModal(); else pop.setAttribute("open", "");
-      };
-      timer = setTimeout(show, 12000);
-      if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-        doc.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) show(); });
-      }
-      pop.addEventListener("close", function () { set("pop", "1"); });
-    }
-
     /* Photo lightbox */
     var lb = $("#lightbox");
     if (lb) {

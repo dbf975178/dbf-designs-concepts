@@ -270,24 +270,6 @@ window.MAYOR_DATA={"events": [{"id": 1, "cat": "canvass", "date": "20270116", "s
     if (nx) nx.addEventListener("click", function () { notice.hidden = true; store.set("mayor:notice:v1", "1"); });
   }
 
-  /* ---------- Timed email pop-up (once, never on donate) ---------- */
-  var pop = $("#popup");
-  if (pop && doc.body.getAttribute("data-page") !== "donate" && !store.get("mayor:popup:v1")) {
-    var timer = 0, shown = false;
-    var onExit = function (e) { if (!e.relatedTarget && e.clientY <= 0) show(); };
-    var show = function () {
-      if (shown) return;
-      var a = doc.activeElement;
-      if ($("dialog[open]") || doc.documentElement.classList.contains("nav-open") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { timer = setTimeout(show, 4000); return; }
-      shown = true; clearTimeout(timer); doc.removeEventListener("mouseout", onExit); store.set("mayor:popup:v1", "1");
-      var f = $("form", pop), ok = $("[data-success]", pop); if (f) f.hidden = false; if (ok) ok.hidden = true;
-      if (typeof pop.showModal === "function") pop.showModal(); else pop.setAttribute("open", "");
-    };
-    timer = setTimeout(show, 12000);
-    doc.addEventListener("mouseout", onExit);
-    pop.addEventListener("close", function () { store.set("mayor:popup:v1", "1"); });
-  }
-
   /* ---------- Copy buttons (translated label) ---------- */
   $$("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function (e) {

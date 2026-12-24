@@ -388,7 +388,6 @@
     if (d[lang()] && d[lang()][k] != null) return d[lang()][k];
     return d.en && d.en[k] != null ? d.en[k] : k;
   }
-  var t0 = Date.now();
 
   /* Announcement bar: dismissal is remembered */
   function initNotice() {
@@ -399,29 +398,6 @@
       root.classList.add("notice-off");
       var m = $("#main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
     });
-  }
-
-  /* Email pop-up: once, after about 12 seconds or on exit intent. Never on donate pages. */
-  function initPopup() {
-    var pop = $("#signup-pop"); if (!pop) return;
-    if ($("[data-donate]") || /\/donate\//.test(location.pathname)) return;
-    var key = "psdp:pop:v1";
-    if (store.get(key)) return;
-    var shown = false;
-    function show() {
-      if (shown || store.get(key)) return;
-      if ($("dialog[open]") || root.classList.contains("nav-open")) { setTimeout(show, 6000); return; }
-      var a = doc.activeElement;
-      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { setTimeout(show, 6000); return; }
-      shown = true;
-      if (typeof pop.showModal === "function") pop.showModal(); else pop.setAttribute("open", "");
-    }
-    setTimeout(show, 12000);
-    doc.addEventListener("mouseout", function (e) {
-      if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 5000 && window.matchMedia("(hover:hover)").matches) show();
-    });
-    pop.addEventListener("close", function () { store.set(key, "1"); shown = true; });
-    pop.addEventListener("psform:success", function () { store.set(key, "1"); });
   }
 
   /* Countdown to the example election date */
@@ -495,7 +471,7 @@
     }, true);
   }
 
-  initNotice(); initPopup(); initCountdown(); initPledge(); initLightbox(); initWebcal(); initCopy();
+  initNotice(); initCountdown(); initPledge(); initLightbox(); initWebcal(); initCopy();
 })();
 /* Footer social link labels. */
 (function(){var d=window.I18N=window.I18N||{en:{},es:{}};Object.assign(d.en,{"soc.facebook": "Prairie State Democratic Party on Facebook", "soc.instagram": "Prairie State Democratic Party on Instagram", "soc.youtube": "Prairie State Democratic Party on YouTube"});Object.assign(d.es,{"soc.facebook": "Partido Demócrata de Prairie State en Facebook", "soc.instagram": "Partido Demócrata de Prairie State en Instagram", "soc.youtube": "Partido Demócrata de Prairie State en YouTube"});})();

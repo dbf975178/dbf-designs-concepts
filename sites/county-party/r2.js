@@ -48,28 +48,6 @@
     if (x) x.addEventListener("click", function () { bar.hidden = true; store.set("notice", "closed"); });
   })();
 
-  /* Timed email pop-up: once after ~12 seconds or on exit intent. Never on donate pages. */
-  (function () {
-    var dlg = $("#pop-email"); if (!dlg) return;
-    if (/donate-and-join/.test(location.pathname)) return;
-    if (store.get("pop") === "closed" || store.sget("pop") === "shown") return;
-    var done = false;
-    var show = function () {
-      if (done || store.get("pop") === "closed") return;
-      if ($("dialog[open]")) { setTimeout(show, 6000); return; }
-      var a = doc.activeElement;
-      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { setTimeout(show, 6000); return; }
-      done = true; store.sset("pop", "shown");
-      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-    };
-    dlg.addEventListener("close", function () { store.set("pop", "closed"); });
-    dlg.addEventListener("demo:success", function () { store.set("pop", "closed"); });
-    setTimeout(show, 12000);
-    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-      doc.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) show(); });
-    }
-  })();
-
   /* Translate the shared form validation messages */
   (function () {
     var map = {}, en = (window.I18N && window.I18N.en) || {}, es = (window.I18N && window.I18N.es) || {};
