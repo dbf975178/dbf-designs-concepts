@@ -140,12 +140,8 @@
       if (more) more.hidden = l.length <= shown;
     }
     render(); renderers.push(render);
-    $$("[data-ff]").forEach(function (c) {
-      c.addEventListener("click", function () {
-        filter = c.getAttribute("data-ff"); shown = 6;
-        $$("[data-ff]").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
-        render();
-      });
+    $$("[data-cal-filter] [data-f]").forEach(function (c) {
+      c.addEventListener("click", function () { filter = c.getAttribute("data-f"); shown = 6; render(); });
     });
     var more = $("[data-feed-more]"); if (more) more.addEventListener("click", function () { shown += 6; render(); });
     var byId = function (id) { return D.events.filter(function (e) { return e.id === id; })[0]; };

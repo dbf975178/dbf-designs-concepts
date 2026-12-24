@@ -318,3 +318,22 @@ html:has(.notice:not([hidden])) .hero{min-height:calc(100dvh - var(--hh) - 52px)
 .band .cd b{color:var(--gold-fix)}
 .sec-sub+.embed,.sec-sub+.chips,.sec-sub+.gal{margin-top:24px}
 .flow.embed .panel{border:0;padding:20px 0 0;background:transparent;box-shadow:none}
+/* Second review fixes */
+@media(max-width:700px){
+  .tbl-wrap thead{display:none}
+  .tbl-wrap table,.tbl-wrap tbody{display:block}
+  .tbl-wrap tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .tbl-wrap td{display:block;padding:0;border:0}
+}
+[data-theme="dark"] input[type="checkbox"]:not(:focus-visible){color-scheme:dark;outline:1.5px solid currentColor;outline-offset:-1px}
+[data-theme="dark"] input[type="checkbox"]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"]{color-scheme:dark}:root:not([data-theme="light"]) input[type="checkbox"]:not(:focus-visible){outline:1.5px solid currentColor;outline-offset:-1px}}
+/* Card rows on phones have no column headers: label the cells that need it */
+@media(max-width:700px){
+  .precincts td:nth-child(2)::before{content:"ZIP "}
+  .precincts td:nth-child(4)::before{content:"Streets ";color:var(--mute)}
+  .precincts td:nth-child(5)::before{content:"Captain: ";color:var(--mute)}
+  html[lang="es"] .precincts td:nth-child(4)::before{content:"Números "}
+  html[lang="es"] .precincts td:nth-child(5)::before{content:"Capitán: "}
+}
+@media(max-width:700px){.precincts td:nth-child(2),.precincts td:nth-child(4){text-align:right}}
