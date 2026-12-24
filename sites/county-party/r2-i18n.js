@@ -1,30 +1,30 @@
 /* Round 2 EN/ES strings. Merged into window.I18N before shared.js runs. */
 (function(){var X={
 "en": {
-"po.cap": "Captain training this Saturday at the Main Library. Walk lists, voter contact, and reporting back. Coffee provided.",
-"pt.cap": "Captain training Saturday",
-"po.zip": "Not sure where to vote? Enter your ZIP code and find your polling place in ten seconds.",
-"pt.zip": "Find your polling place",
-"po.four": "Four precincts still need a captain: Marrow Creek, Quarry Hill, Millstone, and Tanner's Ford. Raise your hand.",
-"pt.four": "Four captains wanted",
-"po.phone": "Phone bank on Tuesday at Union Hall, 6:30 PM. Scripts and pizza provided. First call takes ten minutes to learn.",
-"pt.phone": "Phone bank Tuesday",
-"po.marsh": "Meet Lena Marsh, running for School Board, District 3. Read her priorities on our candidates page.",
-"pt.marsh": "Meet Lena Marsh",
-"po.forum": "Candidate forum on February 4: school board and circuit judge. Bring a question for the candidates.",
-"pt.forum": "Candidate forum Feb 4",
-"po.early": "Early voting starts February 22. Put it on your calendar and bring a neighbor.",
-"pt.early": "Early voting Feb 22",
-"po.potluck": "Winter potluck on January 23 at Union Hall. Bring a dish and a neighbor.",
-"pt.potluck": "Winter potluck",
-"po.signs": "Yard signs are in. Pick one up at the next county meeting or ask your precinct captain.",
-"pt.signs": "Yard signs are in",
-"po.union": "Union Heights precinct team meets January 26. New faces welcome, no experience needed.",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "pt.union": "Union Heights meets",
-"po.local": "Commission, sheriff, schools, and courts decide your roads and classrooms. Show up for local government.",
-"pt.local": "Who runs the county",
-"po.reg": "312 neighbors registered at our fall tables. Thank you to every volunteer who showed up.",
-"pt.reg": "Thank you, volunteers",
+
+
+
+
 "org.library-friends": "Cedar County Library Friends",
 "org.harlow-mill": "Harlow Mill Neighbors Association",
 "org.educators": "Cedar County Educators Union",
@@ -33,12 +33,12 @@
 "org.fire-auxiliary": "Millstone Volunteer Fire Auxiliary",
 "org.trades": "Union Hall Building Trades",
 "org.merchants": "Old Town Merchants Network",
-"wall.h": "Endorsed by local groups and neighbors",
+"od.library-friends": "Library volunteers", "od.harlow-mill": "Neighborhood association", "od.educators": "Teachers union", "od.nurses": "Nurses group", "od.tenants": "Tenants union", "od.fire-auxiliary": "Volunteer fire support", "od.trades": "Building trades", "od.merchants": "Small businesses", "wall.h": "Endorsed by local groups and neighbors",
 "wall.p": "These groups endorse the county slate. Each one works on a local issue all year.",
 "wall.f": "Fictional organizations for illustration.",
-"home.soc.h": "From our feeds",
+
 "soc.ex": "Example posts for a fictional committee.",
-"home.soc.all": "See all updates",
+
 "sms.h": "Get reminders by text",
 "sms.p": "Meeting reminders and deadlines. A few messages a month, never more.",
 "sms.f": "Mobile number",
@@ -51,7 +51,7 @@
 "nt.b": "Early voting starts February 22.",
 "nt.t": "Confirm your polling place now.",
 "nt.close": "Dismiss announcement",
-"pop.no": "No thanks",
+
 "feed.h": "Upcoming events",
 "feed.p": "RSVP, or add any of these to your calendar.",
 "feed.bar": "Upcoming events",
@@ -148,7 +148,7 @@
 "nw.5.t": "Statement on evening early voting hours",
 "nw.5.s": "The committee asks the county clerk to keep the Main Library early voting site open until 8 PM on weekdays.",
 "nw.5.b": "Evening hours help shift workers and parents vote without missing work. The committee will share the clerk's reply on this page.",
-"nw.h": "News and press",
+"nw.m12": "December", "nw.m11": "November", "nw.m10": "October", "nw.h": "News and press",
 "nw.filter": "Filter updates",
 "nw.empty": "No updates in this category yet.",
 "vid.play": "Play video: candidate forum highlights",
@@ -159,12 +159,12 @@
 "vid.p": "A four-minute recap of questions on roads, schools, and the courts. Captions in English and Spanish.",
 "vid.dh": "Candidate forum highlights",
 "vid.note": "This sample has no video.",
-"soc.h": "Social feed",
-"soc.p": "Pick a network to see the latest posts.",
-"pt.likes": "likes",
-"pt.reps": "replies",
-"soc.follow": "Follow on",
-"soc.tabs": "Social networks",
+
+
+
+
+
+
 "soc.fine": "Handles are invented for this concept. Follow buttons point back to this section.",
 "gal.0": "Drawing of a county meeting: neighbors in rows of chairs, a speaker at a lectern and a precinct map on the wall",
 "gal.1": "Drawing of a neighborhood block with yard signs on the lawns",
@@ -263,30 +263,30 @@
 "pl.signers": "Pledge signers"
 },
 "es": {
-"po.cap": "Capacitación para capitanes este sábado en la Biblioteca Principal. Listas de visitas, contacto con votantes e informes. Habrá café.",
-"pt.cap": "Capacitación de capitanes",
-"po.zip": "¿No sabes dónde votar? Escribe tu código postal y encuentra tu lugar de votación en diez segundos.",
-"pt.zip": "Encuentra dónde votar",
-"po.four": "Cuatro recintos aún necesitan capitán: Marrow Creek, Quarry Hill, Millstone y Tanner's Ford. Levanta la mano.",
-"pt.four": "Se buscan cuatro capitanes",
-"po.phone": "Llamadas el martes en Union Hall, 6:30 p. m.. Guiones y pizza incluidos. En diez minutos aprendes a hacer la primera llamada.",
-"pt.phone": "Llamadas el martes",
-"po.marsh": "Conoce a Lena Marsh, candidata a la Junta Escolar, Distrito 3. Lee sus prioridades en nuestra página de candidatos.",
-"pt.marsh": "Conoce a Lena Marsh",
-"po.forum": "Foro de candidatos el 4 de febrero: junta escolar y juez de circuito. Trae una pregunta para los candidatos.",
-"pt.forum": "Foro de candidatos, 4 feb",
-"po.early": "La votación anticipada empieza el 22 de febrero. Anótalo en tu calendario y trae a un vecino.",
-"pt.early": "Votación anticipada, 22 feb",
-"po.potluck": "Convivio de invierno el 23 de enero en Union Hall. Trae un plato para compartir y a un vecino.",
-"pt.potluck": "Convivio de invierno",
-"po.signs": "Ya llegaron los letreros para jardín. Recoge uno en la próxima reunión del condado o pídelo a tu capitán de recinto.",
-"pt.signs": "Llegaron los letreros",
-"po.union": "El equipo del recinto Union Heights se reúne el 26 de enero. Las caras nuevas son bienvenidas; no hace falta experiencia.",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "pt.union": "Reunión de Union Heights",
-"po.local": "La comisión, el alguacil, las escuelas y los tribunales deciden tus caminos y tus aulas. Participa en el gobierno local.",
-"pt.local": "Quién dirige el condado",
-"po.reg": "312 vecinos se registraron en nuestras mesas de otoño. Gracias a cada voluntario que vino.",
-"pt.reg": "Gracias, voluntarios",
+
+
+
+
 "org.library-friends": "Amigos de la Biblioteca del Condado de Cedar",
 "org.harlow-mill": "Asociación de Vecinos de Harlow Mill",
 "org.educators": "Sindicato de Educadores del Condado de Cedar",
@@ -295,12 +295,12 @@
 "org.fire-auxiliary": "Auxiliar de Voluntarios de Bomberos de Millstone",
 "org.trades": "Oficios de la Construcción de Union Hall",
 "org.merchants": "Red de Comerciantes de Old Town",
-"wall.h": "Con el respaldo de grupos locales y vecinos",
+"od.library-friends": "Voluntariado de la biblioteca", "od.harlow-mill": "Asociación vecinal", "od.educators": "Sindicato docente", "od.nurses": "Grupo de enfermería", "od.tenants": "Sindicato de inquilinos", "od.fire-auxiliary": "Apoyo a bomberos voluntarios", "od.trades": "Oficios de la construcción", "od.merchants": "Pequeños negocios", "wall.h": "Con el respaldo de grupos locales y vecinos",
 "wall.p": "Estos grupos respaldan la planilla del condado. Cada uno trabaja todo el año en un tema local.",
 "wall.f": "Organizaciones ficticias con fines ilustrativos.",
-"home.soc.h": "De nuestras redes",
+
 "soc.ex": "Publicaciones de ejemplo para un comité ficticio.",
-"home.soc.all": "Ver todas las novedades",
+
 "sms.h": "Recibe recordatorios por mensaje",
 "sms.p": "Recordatorios de reuniones y fechas límite. Pocos mensajes al mes, no más.",
 "sms.f": "Número de celular",
@@ -313,7 +313,7 @@
 "nt.b": "La votación anticipada empieza el 22 de febrero.",
 "nt.t": "Confirma tu lugar de votación ahora.",
 "nt.close": "Cerrar el anuncio",
-"pop.no": "No, gracias",
+
 "feed.h": "Próximos eventos",
 "feed.p": "Confirma tu asistencia o agrega cualquiera a tu calendario.",
 "feed.bar": "Próximos eventos",
@@ -410,7 +410,7 @@
 "nw.5.t": "Declaración sobre el horario nocturno de votación anticipada",
 "nw.5.s": "El comité pide a la secretaría del condado mantener abierto hasta las 8:00 p. m. entre semana el sitio de votación anticipada de la Biblioteca Principal.",
 "nw.5.b": "El horario nocturno ayuda a quienes trabajan por turnos y a los padres a votar sin faltar al trabajo. El comité compartirá aquí la respuesta de la secretaría.",
-"nw.h": "Noticias y prensa",
+"nw.m12": "Diciembre", "nw.m11": "Noviembre", "nw.m10": "Octubre", "nw.h": "Noticias y prensa",
 "nw.filter": "Filtrar novedades",
 "nw.empty": "Aún no hay novedades en esta categoría.",
 "vid.play": "Reproducir video: lo mejor del foro de candidatos",
@@ -421,12 +421,12 @@
 "vid.p": "Un resumen de cuatro minutos con preguntas sobre caminos, escuelas y tribunales. Subtítulos en inglés y español.",
 "vid.dh": "Lo mejor del foro de candidatos",
 "vid.note": "Esta muestra no tiene video.",
-"soc.h": "Redes sociales",
-"soc.p": "Elige una red para ver las últimas publicaciones.",
-"pt.likes": "me gusta",
-"pt.reps": "respuestas",
-"soc.follow": "Seguir en",
-"soc.tabs": "Redes sociales",
+
+
+
+
+
+
 "soc.fine": "Los nombres de usuario son inventados para este concepto. Los botones de seguir regresan a esta sección.",
 "gal.0": "Dibujo de una reunión del condado: vecinos en filas de sillas, una persona en el atril y un mapa de recintos en la pared",
 "gal.1": "Dibujo de una cuadra del vecindario con letreros en los jardines",

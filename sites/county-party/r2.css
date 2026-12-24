@@ -32,17 +32,7 @@
 @media (max-width:520px){.fn-form{grid-template-columns:1fr}.fn-form .btn{margin-top:0;width:100%}}
 
 /* Email pop-up */
-dialog.pop[open]{display:grid;grid-template-columns:200px minmax(0,1fr);width:min(720px,calc(100vw - 24px))}
-.pop-art{background:var(--navy-fix);display:grid;place-items:center;position:relative;overflow:hidden}
-.pop-art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px)}
-.pop-art svg{width:96px;height:96px;position:relative}
-.pop-body{padding:22px clamp(18px,3vw,28px) 20px;display:grid;gap:12px;align-content:start}
-.pop-bar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.pop-bar h2{font-size:clamp(1.5rem,3vw,1.9rem)}
-.pop-p{color:var(--mute)}
-.pop-skip{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--mute);text-decoration:underline;font-weight:600}
-.pop .field{margin-bottom:12px}
-@media (max-width:600px){dialog.pop[open]{grid-template-columns:1fr}.pop-art{display:none}}
+
 .dlg-h{font-size:1.5rem}
 .fr-when{color:var(--mute);font-weight:600}
 
@@ -60,13 +50,6 @@ dialog.pop[open]{display:grid;grid-template-columns:200px minmax(0,1fr);width:mi
 @media (max-width:480px){.embed-bar{flex-wrap:wrap}.embed-tool{margin-left:0;text-align:left;flex-basis:100%}}
 
 /* Endorsement wall */
-.wall{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule)}
-.wall li{display:flex;align-items:center;gap:16px;padding:20px 16px 20px 0;border-bottom:2px solid var(--rule)}
-.wall img{width:72px;height:72px;flex:none;transition:transform .4s var(--ease)}
-.wall li:hover img{transform:rotate(-4deg) scale(1.05)}
-.wall span{font-weight:700;line-height:1.25;color:var(--ink)}
-@media (max-width:1000px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.wall{grid-template-columns:1fr}}
 
 /* Social tiles and posts */
 .pt{position:relative;border-radius:var(--r);overflow:hidden}
@@ -304,10 +287,10 @@ dialog.lb{width:min(1000px,calc(100vw - 24px));background:#0B1634;color:var(--pa
 
 /* Motion: animate transform and opacity only, honor reduced motion */
 @media (prefers-reduced-motion:no-preference){
-  dialog.pop[open],dialog.lb[open]{animation:dlg .5s var(--ease)}
+  dialog.lb[open]{animation:dlg .5s var(--ease)}
   .fi{animation:rise .6s var(--ease) both}
 }
-@media (prefers-reduced-motion:reduce){.vposter,.pt-sq,.g img,.wall img{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.vposter,.pt-sq,.g img,}
 
 /* Hero fit with the notification bar showing */
 html:has(.notice:not([hidden])) .hero{min-height:calc(100dvh - var(--hh) - 52px)}
@@ -351,3 +334,9 @@ html:has(.notice:not([hidden])) .hero{min-height:calc(100dvh - var(--hh) - 52px)
 .cal-open{position:relative;z-index:8}
 
 .cdwrap p[hidden]+.btn{margin-top:20px}
+
+.names{margin-top:28px!important;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);border-top:2px solid var(--rule)}
+.names li{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.names b{font-size:1.15rem;line-height:1.25}
+.names span{opacity:.75;font-size:.95rem}
+@media (max-width:640px){.names{grid-template-columns:1fr}}

@@ -5,7 +5,7 @@ try{var loc=location.pathname.split('/').filter(Boolean).slice(-2,-1).join('');v
 var t=localStorage.getItem(ck+':theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
 window.I18N={
 "en": {
-"sms.consent": "By giving your mobile number you agree to get texts from the Cedar County Democrats. Message and data rates may apply. Reply STOP to opt out.", "qj.line": "Meetings, deadlines and where to help, in one short email a week.", "qj.btn": "Sign up", "qj.ok": "You are on the list. This is a demo, so nothing was sent.", "qj.donate": "Donate and join", 
+"sms.consent": "By giving your mobile number you agree to get texts from the Cedar County Democrats. Message and data rates may apply. Reply STOP to opt out.", "qj.donate": "Donate and join", 
 "q.find": "Find your precinct",
 "q.findd": "Polling place, hours, and captain.",
 "q.check": "Check your registration",
@@ -209,7 +209,7 @@ window.I18N={
 "early.s3t": "Allow about 20 minutes. Lines are shortest mid-morning on weekdays.",
 "r.h4": "Early voting dates",
 "r.i4": "Vote in person before Election Day, with no excuse needed.",
-"r.d4": "Monday, February 22 to Friday, March 5, 2027",
+"r.d4": "Monday, February 22 to Saturday, March 6, 2027",
 "res.h1": "Voting resources",
 "res.lede": "Four short guides, each with its deadline.",
 "res.toc": "On this page",
@@ -317,7 +317,7 @@ window.I18N={
 "js.dlgloc": "Where"
 },
 "es": {
-"sms.consent": "Al dar tu número de celular aceptas recibir mensajes de texto de los Demócratas del Condado de Cedar. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar.", "qj.line": "Reuniones, fechas límite y dónde ayudar, en un correo breve por semana.", "qj.btn": "Suscribirme", "qj.ok": "Ya estás en la lista. Es una demostración: no se envió nada.", "qj.donate": "Donar y unirse", 
+"sms.consent": "Al dar tu número de celular aceptas recibir mensajes de texto de los Demócratas del Condado de Cedar. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar.", "qj.donate": "Donar y unirse", 
 "q.find": "Encuentra tu recinto",
 "q.findd": "Lugar de votación, horario y capitán.",
 "q.check": "Revisa tu registro",
@@ -521,7 +521,7 @@ window.I18N={
 "early.s3t": "Calcula unos 20 minutos. Las filas son más cortas a media mañana entre semana.",
 "r.h4": "Fechas de votación anticipada",
 "r.i4": "Vota en persona antes del día de la elección, sin tener que dar un motivo.",
-"r.d4": "Del lunes 22 de febrero al viernes 5 de marzo de 2027",
+"r.d4": "Del lunes 22 de febrero al sábado 6 de marzo de 2027",
 "res.h1": "Recursos para votar",
 "res.lede": "Cuatro guías cortas, cada una con su fecha límite.",
 "res.toc": "En esta página",
