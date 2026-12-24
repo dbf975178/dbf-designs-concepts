@@ -813,3 +813,27 @@ html.notice-off .notice{display:none}
 @media(min-width:1100px){.cands{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 a.link:has(>i):has(>span){text-decoration:none}a.link:has(>i)>span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-color:var(--accent)}
+/* Second review fixes */
+.cands{align-items:start}
+.cand-btn{height:auto}
+@media(max-width:620px){
+  .cands{grid-template-columns:1fr;gap:0}
+  .cand-btn{display:grid;grid-template-columns:88px 1fr;column-gap:16px;align-content:center;height:auto;padding:14px 0;border-top:1px solid var(--line)}
+  .cand-btn .mono,.feature .cand-btn .mono{grid-row:1/4;width:88px;height:88px;min-height:0;aspect-ratio:1;padding:10px}
+  .cand-btn .mono b{font-size:2.2rem}
+  .cand-btn .mono::after{width:20px;height:20px}
+  .cand .off{margin-top:0}
+  .ballot-list li{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:640px){
+  .crow{gap:10px;padding:16px 0}
+  .crow-meta{grid-template-columns:1fr 1fr;gap:8px 16px}
+  .crow-meta>:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>:first-child{grid-column:1/-1}
+}
+[data-theme="dark"] input[type="checkbox"]:not(:focus-visible){color-scheme:dark;outline:1.5px solid currentColor;outline-offset:-1px}
+[data-theme="dark"] input[type="checkbox"]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"]{color-scheme:dark}:root:not([data-theme="light"]) input[type="checkbox"]:not(:focus-visible){outline:1.5px solid currentColor;outline-offset:-1px}}
