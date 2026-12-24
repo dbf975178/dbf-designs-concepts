@@ -833,3 +833,5 @@ html[lang="es"] h1,html[lang="es"] h2{line-height:1.08}
 #main .news-list>.news-row:nth-child(3n+1){--focus:#141416}
 #main .news-list>.news-row:nth-child(3n+2){--focus:#FFD21F}
 h1,h2,h3{text-wrap:balance}
+@media(min-width:761px){.way{grid-template-columns:minmax(0,5fr) minmax(0,5fr) 200px}.way .btn{justify-self:end}}
+.petition blockquote{text-wrap:balance}
