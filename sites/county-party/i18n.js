@@ -608,7 +608,7 @@ window.I18N={
 "js.req": "Este campo es obligatorio.",
 "js.emailbad": "Escribe un correo electrónico válido.",
 "js.amtbad": "Elige o escribe un monto de al menos $1.",
-"js.amtmax": "El límite es $5,000.",
+"js.amtmax": "El límite es de $5,000.",
 "js.agreebad": "Confirma para continuar.",
 "js.rc.amount": "Monto",
 "js.rc.freq": "Frecuencia",
