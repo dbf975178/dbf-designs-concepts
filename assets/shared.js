@@ -379,7 +379,7 @@
 
   /* Countdowns. The site script ticks the numbers; this handles singular labels and what shows on and after the date.
      [data-countdown] (optional data-cd-until="YYYY-MM-DD" for a window that stays open). In the same section:
-     [data-cd-hide] is hidden once the date arrives, [data-cd-msg data-day data-after data-open] shows the message. */
+     [data-cd-hide] is hidden once the date arrives, [data-cd-ends] is hidden and [data-cd-ended] shown after it, [data-cd-msg data-day data-after data-open] shows the message. */
   function initCountdownState() {
     var tr = function (k) {
       var d = window.I18N || {}, l = root.getAttribute("lang") === "es" ? "es" : "en";
@@ -399,6 +399,8 @@
         var until = el.getAttribute("data-cd-until");
         var phase = left === 0 ? "day" : until && today <= day(until) ? "open" : "after";
         $$("[data-cd-hide]", scope).forEach(function (x) { x.hidden = true; });
+        $$("[data-cd-ends]", scope).forEach(function (x) { x.hidden = phase === "after"; });
+        $$("[data-cd-ended]", scope).forEach(function (x) { x.hidden = phase !== "after"; });
         $$("[data-cd-msg]", scope).forEach(function (m) { setKey(m, m.getAttribute("data-" + phase)); m.hidden = false; });
       };
       paint(); setInterval(paint, 60000);

@@ -136,6 +136,7 @@ window.COUNCIL = {"events":[{"id":"e1","title":"ev.e1.t","when":"ev.e1.w","where
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pin(h); return; }
         var step = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0;
         if (step) { e.preventDefault(); hoods[(i + step + hoods.length) % hoods.length].focus(); }
+        if (e.key === "Home" || e.key === "End") { e.preventDefault(); hoods[e.key === "Home" ? 0 : hoods.length - 1].focus(); }
       });
     });
     chips.forEach(function (c) {
