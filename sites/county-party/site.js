@@ -16,7 +16,7 @@
   var mk = function (y, m, d, hh, mm) { return new Date(y, m - 1, d, hh || 0, mm || 0); };
   var parseISO = function (s) { var p = s.split(/[-T:]/).map(Number); return mk(p[0], p[1], p[2], p[3] || 0, p[4] || 0); };
   var fmtDate = function (d, o) { return d.toLocaleDateString(loc(), o); };
-  var fmtTime = function (d) { return d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit" }); };
+  var fmtTime = function (d) { return d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit" }).replace(/([ap])\.\s?m\./g, "$1.\u00a0m."); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var el = function (tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -245,19 +245,19 @@
         var isT = iso === td.getFullYear() + "-" + pad(td.getMonth() + 1) + "-" + pad(td.getDate());
         var a11y = narrow.matches && de.length ? ' tabindex="0" role="button" aria-label="' + esc(fmtDate(dd, { month: "long", day: "numeric" }) + ": " + de.map(evTitle).join(", ")) + '"' : "";
         html += '<div class="cal-day' + (inM ? "" : " out") + (isT ? " today" : "") + (de.length ? " has-ev" : "") + '" data-date="' + iso + '"' + a11y + '><span class="n">' + dd.getDate() + "</span>" +
-          de.map(function (e) { return '<button type="button" class="cal-ev" data-cat="' + e.cat + '" data-id="' + e.id + '" title="' + esc(evTitle(e)) + '"' + (narrow.matches ? ' tabindex="-1" aria-hidden="true"' : "") + ">" + esc(fmtTime(evStart(e)).replace(":00", "").replace(" ", "").toLowerCase() + " " + evTitle(e)) + "</button>"; }).join("") + "</div>";
+          de.map(function (e) { return '<button type="button" class="cal-ev" data-cat="' + e.cat + '" data-id="' + e.id + '" title="' + esc(evTitle(e)) + '"' + (narrow.matches ? ' tabindex="-1" aria-hidden="true"' : "") + ">" + esc(fmtTime(evStart(e)).replace(":00", "").replace(/\s/g, "").toLowerCase() + " " + evTitle(e)) + "</button>"; }).join("") + "</div>";
       }
       cm.innerHTML = '<div class="cal-grid" role="group" aria-label="' + esc(label.textContent) + '">' + html + "</div>";
       list.innerHTML = evs.map(function (e) {
         var s = evStart(e);
-        return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + " to " + fmtTime(evEnd(e)) + ", " + e.place) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t("js.rsvp")) + "</button></div>";
+        return '<div class="ev-row"><div class="ev-d">' + s.getDate() + "<small>" + esc(fmtDate(s, { weekday: "short" }).toUpperCase().replace(".", "")) + "</small></div><div><b>" + esc(evTitle(e)) + "</b><span>" + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e)) + ", " + e.place) + '</span></div><button type="button" class="btn btn-primary btn-sm" data-id="' + e.id + '">' + esc(t("js.rsvp")) + "</button></div>";
       }).join("");
       cm.hidden = st.view !== "month"; list.hidden = st.view !== "list";
     }
     function openEvents(arr) {
       body.innerHTML = arr.map(function (e) {
         var s = evStart(e);
-        return '<section class="ev-sec" data-ev="' + e.id + '"><h2>' + esc(evTitle(e)) + '</h2><div class="ev-meta"><span>' + icon("calendar-blank") + esc(fmtDate(s, { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</span><span>" + icon("clock") + esc(fmtTime(s) + " to " + fmtTime(evEnd(e))) + "</span><span>" + icon("map-pin") + esc(e.place) + "</span></div><p>" + esc(e.desc[lang()]) + "</p>" +
+        return '<section class="ev-sec" data-ev="' + e.id + '"><h2>' + esc(evTitle(e)) + '</h2><div class="ev-meta"><span>' + icon("calendar-blank") + esc(fmtDate(s, { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</span><span>" + icon("clock") + esc(fmtTime(s) + (lang() === "es" ? " a " : " to ") + fmtTime(evEnd(e))) + "</span><span>" + icon("map-pin") + esc(e.place) + "</span></div><p>" + esc(e.desc[lang()]) + "</p>" +
           '<div class="ev-acts"><button type="button" class="btn btn-primary btn-sm" data-act="rsvp">' + esc(t("js.rsvp")) + '</button><button type="button" class="btn btn-ghost btn-sm" data-act="ics">' + icon("download-simple") + esc(t("js.share")) + "</button></div>" +
           '<form class="rsvp" hidden novalidate><h3>' + esc(t("js.rsvph")) + '</h3><div class="field"><label for="rn-' + e.id + '">' + esc(window.I18N[lang()]["f.name"]) + '</label><input id="rn-' + e.id + '" name="name" autocomplete="name"><p class="field-error" data-e="name" hidden></p></div>' +
           '<div class="field"><label for="rm-' + e.id + '">' + esc(window.I18N[lang()]["f.email"]) + '</label><input id="rm-' + e.id + '" name="email" type="email" autocomplete="email"><p class="field-error" data-e="email" hidden></p></div>' +
